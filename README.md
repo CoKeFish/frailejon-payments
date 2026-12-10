@@ -114,7 +114,7 @@ Listings #1–#4 are an earlier run of the same scripts, which is why balances d
 | R4 Cost estimates with `ctg estimate` | [`docs/costs.md`](docs/costs.md): raw `ctg estimate deploy` output ([`estimate-deploy*.txt`](docs/evidence/)) compared with the fees actually charged, plus per-call fees measured on testnet |
 | R5 Caatinga for deployment and operation | `ctg build`, `ctg deploy` (and `--upgrade`), `ctg smoke`, `ctg status --strict`, `ctg doctor`, `ctg inspect`. Every call to the `duplicata` contract in the scripts goes through `ctg invoke` / `ctg read` ([`scripts/lib.mjs`](scripts/lib.mjs)), and `npm run verify` reads it with `@caatinga/client` and the generated bindings. Calls to the asset's SAC (balances, minting) use the Stellar CLI, because Caatinga cannot address external contracts (friction #13) |
 | R6 No real funds | Testnet only (`caatinga.config.ts` has no mainnet), a test asset, keys as Stellar CLI identities outside the repo |
-| D1 Public GitHub repository | This repository |
+| D1 Public GitHub repository | [github.com/CoKeFish/frailejon-payments](https://github.com/CoKeFish/frailejon-payments) |
 | D2 Reproducible deploy and payment scripts | `package.json` scripts and [`scripts/`](scripts/) (see *Reproduce it*) |
 | D3 Testnet contract IDs and deployment artifacts | [`caatinga.artifacts.json`](caatinga.artifacts.json) and the table above |
 | D4 Transaction cost analysis | [`docs/costs.md`](docs/costs.md) |
@@ -175,6 +175,11 @@ entries:
 - **#7–#8:** `ctg estimate` cannot run before the first deploy and leaves out the WASM upload (upstream #358).
 - **#19:** `--source` picks the fee payer, but it is not the only signer.
 - **#9:** `ctg invoke` prints no transaction hash.
+
+We reported the new ones upstream: [#385](https://github.com/Dione-b/caatinga/issues/385) (no hash from
+`invoke`), [#386](https://github.com/Dione-b/caatinga/issues/386) (external contracts and assets),
+[#387](https://github.com/Dione-b/caatinga/issues/387) (retiring a contract) and
+[#388](https://github.com/Dione-b/caatinga/issues/388) (`--source` and auth signing).
 
 ## Repository layout
 
