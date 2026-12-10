@@ -1,0 +1,33 @@
+# Friction #18: numeric and hex arguments resolved as identity aliases — 2026-12-10T04:06:21Z — ctg 3.14.1, stellar 28.0.0
+
+$ npx ctg read duplicata.get --network testnet --source deployer -- --id 1000
+ℹ Network: testnet (flag)
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Method arg "id" looks like a CLI identity alias but could not be resolved to an Address.
+
+  Code: CAATINGA_ADDRESS_ALIAS_UNRESOLVED
+
+  Hint: expected Address (G...), got identity alias "1000". If the value is a plain String arg, escape it with a leading backslash ("\1000") or pass --no-resolve-aliases. Otherwise use ${source.address} or pass the resolved G... address.
+──────────────────────────────────────────────────
+
+
+$ npx ctg read duplicata.get --network testnet --source deployer --no-resolve-aliases -- --id 1000
+ℹ Network: testnet (flag)
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: stellar contract invoke --id CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3 --source-account deployer --send=no --network testnet -- get --id 1000
+
+  Code: CAATINGA_INVOKE_FAILED
+
+  Hint: ❌ error: transaction simulation failed: HostError: Error(Contract, #3)
+──────────────────────────────────────────────────
+
+
+$ npx ctg read duplicata.get --network testnet --source deployer -- --id 6
+
+ℹ {"cedente":"GCGGFZAY5YKNVDOWC2JQVLDRQRKKZUSGPFZY7NMNDNPXOYA54FCXJCGF","collected":"500000000000","due_date":1796878151,"face_value":"500000000000","funding_deadline":1796875451,"funding_withdrawn":true,"price":"485000000000","raised":"485000000000","registry_ref":"5a96609e166d55870a12562d8e157130e308734a6e8c6c892fd0c7d86b2f0b0a","reserve":"48500000000","reserve_bps":1000,"reserve_released":true,"reserve_used":"0","sacado":"GDBTD3DKRJQZHHEAOUPSUIXDP4IYUTHC754IKMFWYGAWSLUDK4XIICU5","sold":"500000000000","status":"Paid"}

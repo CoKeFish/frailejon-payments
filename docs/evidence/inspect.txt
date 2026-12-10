@@ -1,0 +1,11 @@
+# ctg inspect duplicata — 2026-12-10T04:05:13Z
+$ npx ctg inspect duplicata --network testnet
+ℹ Network: testnet (flag)
+ℹ Inspect: duplicata
+ℹ Contract ID: CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3
+ℹ Artifact WASM hash: 87900d5adaa118666c5bf0550ef231896579efad19fa21b20aad6c7606e09f4f
+ℹ Deployed at: 2026-12-10T03:26:02.105Z
+ℹ History entries: 1
+ℹ On-chain: reachable — Contract interface reachable on network.
+ℹ Local WASM: matches artifact
+ℹ   Local hash: 87900d5adaa118666c5bf0550ef231896579efad19fa21b20aad6c7606e09f4f

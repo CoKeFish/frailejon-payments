@@ -8,7 +8,7 @@ XLM by whoever submits the transaction, never in the settlement asset.
 
 | | `ctg estimate deploy duplicata` | Real fee charged (Horizon) |
 |---|---|---|
-| v1, before the first deploy | **Did not run**: `Error(Storage, MissingValue)` ([raw](evidence/estimate-deploy.txt)) | — |
+| v1, before the first deploy | **Did not run**: `Fee estimate unavailable` ([raw](evidence/estimate-deploy.txt)); a manual `stellar tx simulate` returned `Error(Storage, MissingValue)`, output not saved (friction #7) | — |
 | v1 WASM upload | not estimated | 31,996,469 ([`9503cb46…`](https://stellar.expert/explorer/testnet/tx/9503cb46b7ea43164c6a4054bd54cdf4d88903af5c8338b155442d1aa788e8f9)) |
 | v1 instantiate | 68,486, once the WASM was on-chain ([raw](evidence/estimate-deploy-after-upload.txt)) | 55,818 ([`36da8f68…`](https://stellar.expert/explorer/testnet/tx/36da8f686bf15991942c33c2f84f2e2ab03efae56bb8304645d82cae6a89bd91)) |
 | v2 WASM upload (22,257 bytes) | not estimated | 36,940,315 ([`af4ddef4…`](https://stellar.expert/explorer/testnet/tx/af4ddef446e141a1952e1f4bc79c9532ed273365e0b3e8593d5d797dbfd49a11)) |
@@ -21,8 +21,10 @@ problems are in the friction log (#7, #8) and relate to upstream issue
 [#358](https://github.com/Dione-b/caatinga/issues/358). For budgeting, use the real figure: about **3.7 XLM per
 deploy of this contract**.
 
-Setting up the test asset outside Caatinga cost 100 stroops for the issuer flags and 116,386 for deploying the
-asset's SAC ([raw](evidence/test-asset-setup.txt)).
+Setting up the test asset outside Caatinga cost 100 stroops for the issuer flags
+([`636bfeb3…`](https://stellar.expert/explorer/testnet/tx/636bfeb3cc1fd8a4ba8a9ff682280369af6c26271ec571f358f70628beb8dbe0)) and
+116,386 for deploying the asset's SAC
+([`01fe3926…`](https://stellar.expert/explorer/testnet/tx/01fe39267f11ea4a3df9e8fca6bd219b82663277eed166c4470d37283382cad4); [raw](evidence/test-asset-setup.txt)).
 
 ## 2. Each contract call, measured on testnet
 
@@ -52,7 +54,8 @@ update existing entries.
 ## 3. What one duplicata costs, start to finish
 
 Below: one 50,000 TBRL duplicata (standing in for R$ 50,000), three investors, paid in two instalments. These are the
-actual fees of the *Paid* run, not averages.
+actual fees of every contract call in the *Paid* run, not averages. The issuer's freeze and unfreeze of `inv3` (100
+stroops each) are part of the demo, not of servicing, and are left out.
 
 | Step (from `e2e-paid.md`) | Paid by | Fee (stroops) |
 |---|---|---|

@@ -9,7 +9,7 @@
 
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,7 +65,19 @@ export function address(alias) {
   return addressCache.get(alias);
 }
 
-export const assetLine = () => `${ASSET_CODE}:${address(ISSUER_ALIAS)}`;
+let assetCache;
+/** "CODE:ISSUER" of the settlement asset, read from its SAC (`name`), i.e. from the deployed config. */
+export function assetLine() {
+  if (!assetCache) {
+    const r = stellar([
+      "contract", "invoke", "--id", tokenId(), "--source-account", "deployer", "--network", NETWORK,
+      "--send=no", "--", "name",
+    ]);
+    if (!r.ok) throw new Error(`Cannot read the asset's name from its SAC ${tokenId()}:\n${r.out}`);
+    assetCache = r.out.trim().split(/\r?\n/).pop().replace(/"/g, "");
+  }
+  return assetCache;
+}
 
 export function txHash(out) {
   const m = out.match(/(?:Signing transaction:|tx\/)\s*([0-9a-f]{64})/);
@@ -196,7 +208,7 @@ export class Evidence {
     this.lines.push("", `Result: **${this.failures === 0 ? "all steps behaved as expected" : `${this.failures} step(s) did not behave as expected`}**.`);
     mkdirSync(dirname(this.file), { recursive: true });
     writeFileSync(this.file, this.lines.join("\n") + "\n");
-    console.log(`\nEvidence written to ${this.file}`);
+    console.log(`\nEvidence written to ${relative(ROOT, this.file)}`);
     if (this.failures) process.exitCode = 1;
     return this.fees;
   }

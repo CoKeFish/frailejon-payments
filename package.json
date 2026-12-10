@@ -12,13 +12,17 @@
     "status": "ctg status --network testnet --strict",
     "smoke": "ctg smoke --network testnet --source deployer",
     "setup": "node scripts/setup-accounts.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "deploy:new": "ctg deploy duplicata --upgrade --network testnet --source deployer",
+    "asset": "node scripts/create-test-asset.mjs",
+    "verify": "tsx scripts/verify.ts"
   },
   "devDependencies": {
     "@caatinga/cli": "3.14.1",
-    "@caatinga/core": "3.14.1"
-  },
-  "dependencies": {
-    "buffer": "^6.0.3"
+    "@caatinga/client": "3.14.1",
+    "@caatinga/core": "3.14.1",
+    "@stellar/stellar-sdk": "17.5.0",
+    "buffer": "6.0.3",
+    "tsx": "4.23.15"
   }
 }

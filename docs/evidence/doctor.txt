@@ -1,0 +1,37 @@
+# ctg doctor — 2026-12-10T04:05:11Z — git cd02cb6
+$ npx ctg doctor --network testnet --source deployer
+ℹ Caatinga Doctor
+
+ℹ ✓ Node.js 22.22.0
+ℹ ✓ Stellar CLI 28.0.0
+ℹ ✓ @stellar/stellar-sdk 17.5.0 (1 warning)
+ℹ   ! STELLAR_SDK_UNTESTED_VERSION: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+ℹ ✓ rustc 1.95.0 (59807616e 2026-04-14)
+ℹ ✓ wasm32v1-none target installed
+ℹ ✓ Project dependencies installed
+ℹ ✓ caatinga.config.ts found
+ℹ ✓ caatinga.artifacts.json found
+ℹ ✓ network testnet found
+ℹ ✓ source identity deployer found
+
+ℹ Network: testnet (flag)
+
+ℹ Deploy coverage (testnet):
+ℹ ✓ duplicata — CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3
+
+ℹ Bindings (testnet):
+ℹ ✓ duplicata — bindings fresh
+ℹ ✗ remesa — bindings missing (no generated bindings found)
+ℹ   Run: npx ctg generate remesa --network testnet
+ℹ ✗ caucao — bindings missing (no generated bindings found)
+ℹ   Run: npx ctg generate caucao --network testnet
+
+ℹ Version matrix (minimum):
+ℹ   Stellar CLI: >= 23 (28 recommended)
+ℹ   @stellar/stellar-sdk: >= 13
+ℹ   soroban-sdk (from contract Cargo.toml):
+ℹ     duplicata: (not found in contracts\duplicata\Cargo.toml)
+
+ℹ Status: ready
+ℹ Production checklist: docs/production-readiness.md
+ℹ Known networks: testnet, mainnet

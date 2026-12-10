@@ -1,17 +1,17 @@
-# cargo test --workspace — 2026-12-10T03:27:06Z — git 6e20c86
+# cargo test --workspace — 2026-12-10T04:13:07Z — rustc 1.95.0
      Running unittests src\lib.rs (target\debug\deps\duplicata-1fd709add042bce2.exe)
 test test::invalid_inputs_are_rejected ... ok
-test test::the_same_registered_duplicata_cannot_be_listed_twice ... ok
 test test::refunds_can_be_triggered_by_anyone ... ok
+test test::the_same_registered_duplicata_cannot_be_listed_twice ... ok
 test test::failed_funding_refunds_each_investor_exactly ... ok
 test test::overpayment_is_rejected ... ok
 test test::debtor_can_still_pay_after_default ... ok
 test test::money_movements_require_the_right_signer ... ok
-test test::partial_payment_is_shared_pro_rata_then_completed ... ok
+test test::investor_who_cannot_receive_does_not_block_the_others ... ok
 test test::reserve_larger_than_the_shortfall_returns_the_rest_to_the_seller ... ok
 test test::happy_path_full_payment ... ok
-test test::reserve_covers_investors_after_default_without_the_seller ... ok
-test test::investor_who_cannot_receive_does_not_block_the_others ... ok
-test test::default_then_repurchase_by_the_seller ... ok
+test test::partial_payment_is_shared_pro_rata_then_completed ... ok
 test test::rounding_never_leaves_dust_and_never_overpays ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test test::reserve_covers_investors_after_default_without_the_seller ... ok
+test test::default_then_repurchase_by_the_seller ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

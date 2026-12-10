@@ -5,3 +5,7 @@
 2026-12-10T00:08:50Z 2356469bd086784b7417a078a4e09f7c760f486e493d44a4bc9f43303a531a35 fee_charged 55814 ok True ops 1
 2026-12-10T00:08:55Z 0da0576c57dad2d7e4c33ed7d15aa24a5dbaa0f98dd0a0a22bb71c4c64c50e89 fee_charged 31629823 ok True ops 1
 2026-12-10T00:09:00Z 76e86ceea55257cb6b6472ca3a2bb759bc59e5e0c8b2f770aaffa9cf78938386 fee_charged 55832 ok True ops 1
+
+# v2 redeploy (ctg deploy duplicata --upgrade, 2026-12-10), same source: Horizon /accounts/GAS563JGZCRRXIWFUXZA33UDA5FBAUCMLFLCE74U3TTONZAEB5HPQ6UA/transactions
+2026-12-10T03:25:55Z af4ddef446e141a1952e1f4bc79c9532ed273365e0b3e8593d5d797dbfd49a11 fee_charged 36940315 ok True ops 1   (WASM upload)
+2026-12-10T03:26:00Z 3c403998e4cfa37762742dfc272c499abbecf9fb9d833f0716bb22d6cb96df1d fee_charged 55910 ok True ops 1   (instantiate CCLVYQ6Z…Z4A3)

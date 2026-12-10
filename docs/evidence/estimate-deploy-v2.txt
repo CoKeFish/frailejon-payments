@@ -1,4 +1,5 @@
 # ctg estimate deploy duplicata (v2 WASM already on-chain) — 2026-12-10T03:49:23Z — git 878a5e5
+# ctg 3.14.1 (@caatinga/cli, pinned) · stellar 28.0.0
 $ npx ctg estimate deploy duplicata --network testnet --source deployer
 ℹ Network: testnet (flag)
 ℹ Deploy estimate: duplicata

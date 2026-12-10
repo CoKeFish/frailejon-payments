@@ -1,0 +1,14 @@
+# npm run verify (@caatinga/client read, no wallet) — 2026-12-10T04:13:02Z
+duplicata CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3 (from caatinga.artifacts.json)
+settlement asset SAC: CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG
+listings: 9
+
+#0  Funding       face 100 TBRL      sold 0 TBRL        collected 0 TBRL        reserve 0 TBRL (used 0 TBRL)
+#1  FundingFailed face 50,000 TBRL   sold 20,000 TBRL   collected 0 TBRL        reserve 0 TBRL (used 0 TBRL)
+#2  Paid          face 50,000 TBRL   sold 50,000 TBRL   collected 50,000 TBRL   reserve 4,850 TBRL (used 0 TBRL)
+#3  Repurchased   face 50,000 TBRL   sold 50,000 TBRL   collected 50,000 TBRL   reserve 4,850 TBRL (used 4,850 TBRL)
+#4  FundingFailed face 50,000 TBRL   sold 20,000 TBRL   collected 0 TBRL        reserve 0 TBRL (used 0 TBRL)
+#5  Funding       face 100 TBRL      sold 0 TBRL        collected 0 TBRL        reserve 0 TBRL (used 0 TBRL)
+#6  Paid          face 50,000 TBRL   sold 50,000 TBRL   collected 50,000 TBRL   reserve 4,850 TBRL (used 0 TBRL)
+#7  Repurchased   face 50,000 TBRL   sold 50,000 TBRL   collected 50,000 TBRL   reserve 4,850 TBRL (used 4,850 TBRL)
+#8  FundingFailed face 50,000 TBRL   sold 20,000 TBRL   collected 0 TBRL        reserve 0 TBRL (used 0 TBRL)

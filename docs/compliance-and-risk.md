@@ -17,8 +17,10 @@ and what it does not.
 
 ## Regulatory assumptions (Brazil)
 
-1. **The duplicata lives at the registrar, not on-chain.** The *duplicata* is defined by Law 5.474/1968, and Law
-   13.775/2018 created the electronic duplicata. Electronic duplicatas are registered with authorised registrars,
+1. **The duplicata lives at the registrar, not on-chain.** The *duplicata* is defined by
+   [Law 5.474/1968](https://www.planalto.gov.br/ccivil_03/leis/l5474.htm), and
+   [Law 13.775/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13775.htm) created the electronic
+   duplicata. Electronic duplicatas are registered with authorised registrars,
    and the registrar's record decides who owns the receivable. The contract stores only a SHA-256 hash of the
    registrar's identifier. Selling fractions would also need the assignment registered at the registrar. The contract
    does not replace that step.
@@ -27,7 +29,8 @@ and what it does not.
    cases the contract is the platform's **servicing logic**: it collects, splits each payment pro rata, and handles
    default and recourse. It is not an offer, and this repository offers nothing to anyone.
 3. **Settlement in a BRL token.** TBRL stands in for a BRL-denominated token from a regulated issuer or an anchor.
-   As we understand it, Law 14.478/2022 and BCB Resolutions 519–521/2025 regulate the platform and any custody of
+   As we understand it, [Law 14.478/2022](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14478.htm) and
+   BCB Resolutions 519–521/2025 regulate the platform and any custody of
    virtual assets, and they treat international payments with virtual assets as foreign exchange. Investors from
    abroad paying in USD stablecoins would therefore be an FX operation.
 4. **KYC and AML** belong to the platform and the asset issuer. On Stellar the issuer can require authorisation for
@@ -53,9 +56,14 @@ and what it does not.
 
 ## Risks and limits
 
-- **Credit risk stays with investors beyond the reserve.** A 10% reserve covers a 10% shortfall. If the debtor pays
+- **Credit risk stays with investors beyond the reserve.** A 10% reserve covers a 10% shortfall: in the demo default it
+  covered 4,850 of a 40,000 shortfall, and investors were made whole only because the seller repurchased the rest. If the debtor pays
   nothing and the seller does not repurchase, investors recover the reserve plus whatever the debtor pays late. The
   status then stays `Defaulted`, with no write-off state.
+- **Listing squatting.** Anyone can list a registry reference, and while that listing is open nobody else can list
+  the same one. Someone who knows a duplicata's identifier could block it with a listing whose funding deadline is
+  far away. In production, listing goes through the platform after it checks the registrar, for example by allowing
+  only an authorised lister. That is not implemented here; capping the funding window would only shorten the block.
 - **Reserve size is a commercial choice.** It is fixed per listing and is visible before anyone invests (`get`).
   Investors should treat it like the subordination of a FIDC.
 - **The debtor's debt after the reserve is used.** The reserve is the seller's money. When it covers part of a

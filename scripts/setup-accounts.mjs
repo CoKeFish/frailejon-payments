@@ -18,7 +18,18 @@ function ensureIdentity(alias) {
   if (!r.ok) throw new Error(r.out);
 }
 
-ensureIdentity(ISSUER_ALIAS);
+// The asset is the one the deployed contract settles in (caatinga.artifacts.json), and only its
+// issuer can mint. With our deployment you do not hold that key: run
+// `node scripts/create-test-asset.mjs` and `npm run deploy:new` first (README, "Reproduce").
+const issuer = assetLine().split(":")[1];
+if (!stellar(["keys", "address", ISSUER_ALIAS]).ok || address(ISSUER_ALIAS) !== issuer) {
+  console.error(
+    `The deployed contract settles in ${assetLine()}, but the "${ISSUER_ALIAS}" identity here is not its issuer.\n` +
+      "Create your own test asset and a new instance first:\n" +
+      "  node scripts/create-test-asset.mjs && npm run deploy:new",
+  );
+  process.exit(1);
+}
 console.log(`asset ${assetLine()} · SAC ${tokenId()}`);
 
 for (const alias of PARTIES) {

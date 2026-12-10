@@ -11,8 +11,10 @@ owes me R$ 50,000 in 60 days"). SMEs sell these receivables at a discount to get
 
 Buying receivables is a solved, regulated, crowded market. Electronic duplicatas are moving to licensed registrars
 (B3, CERC, Núclea), whose job includes preventing the same receivable from being sold twice; the registry started
-in assisted production with a small voluntary group in July 2026 and becomes mandatory from 2027. Tokenisers (Liqi,
-VERT, GCB; Mercado Bitcoin on Stellar) already issue tokens for receivables.
+was scheduled to start in assisted production with a small voluntary group in July 2026, and becomes mandatory in stages from June 2027 (large companies) to June 2028 (small ones). Tokenisers (Liqi,
+VERT, GCB) already issue tokens for receivables, and Mercado Bitcoin
+[announced](https://stellar.org/press/mercado-bitcoin-announces-usd200-million-rwa-issuance-on-stellar-network) a
+US$ 200 million real-world-asset issuance on Stellar.
 
 What is **still done by hand is the servicing after the sale**: collecting from the debtor (*sacado*), splitting
 each collection pro rata among several holders, handling partial and late payments, declaring a default, and
@@ -28,8 +30,9 @@ whose main pain, the cost of credit, a contract cannot fix.
 | Figure | Source | Checked |
 |---|---|---|
 | FIDCs above R$ 1 trillion in 2026; integration between participants still manual (branded content) | [Capital Aberto, 2026-12-01](https://capitalaberto.com.br/insights/black-101/2026/12/fid-cs-chegam-a-r-1-trilhao-e-testam-limite-da-automacao) | Opened by the reviewer |
-| Average cost of duplicata discounting for companies: 18.81 / 18.71 / 18.54 % a year (Aug/Sep/Oct 2026) | [BCB SGS series 27649](https://api.bcb.gov.br/dados/serie/bcdata.sgs.27649/dados/ultimos/3?formato=json) | Opened by the reviewer |
-| Duplicata registry timeline (assisted production Jul–Dec 2026; mandatory 2027–2028) | [MoneyTimes](https://www.moneytimes.com.br/as-vesperas-da-estreia-duplicata-escritural-ainda-engatinha-entre-empresas-fets/) | Opened by the reviewer |
+| Credit cost indicator (ICC) for duplicata and receivables discounting, companies, non-earmarked: 18.81 / 18.71 / 18.54 % a year (Aug/Sep/Oct 2026). It is the average cost of the outstanding portfolio, not of new operations | [BCB SGS series 27649](https://api.bcb.gov.br/dados/serie/bcdata.sgs.27649/dados?formato=json&dataInicial=01/08/2026&dataFinal=01/10/2026) | Opened |
+| Delinquency of bank duplicata discounting, companies: 1.00 / 0.80 / 0.89 % (Aug/Sep/Oct 2026) | [BCB SGS series 21087](https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?formato=json&dataInicial=01/08/2026&dataFinal=01/10/2026) | Opened |
+| Duplicata registry timeline (assisted production scheduled Jul–Dec 2026; mandatory from June 2027 for large companies to June 2028 for small ones); duplicatas move about R$ 10 trillion a year, per industry estimates | [MoneyTimes](https://www.moneytimes.com.br/as-vesperas-da-estreia-duplicata-escritural-ainda-engatinha-entre-empresas-fets/) | Opened by the reviewer |
 
 ## What the contract does
 
@@ -70,9 +73,11 @@ no dust is left. Investor cost rounds up, so the seller never receives less than
 
 ## Competition and honest limits
 
-- Registrars, FIDCs, Credix/CrediPay, Liqi, VERT (XRPL), GCB; Mercado Bitcoin issues RWAs on Stellar. None of them
-  publishes this servicing logic as an open contract on Stellar. The idea does **not** compete on registration or
-  on credit.
+- Registrars, FIDCs, Credix/CrediPay, Liqi, VERT, GCB, and Mercado Bitcoin's announced RWA issuance on Stellar.
+  Open-source Soroban invoice-financing projects exist too (for example
+  [Astera](https://github.com/kpassito/Astera), a pool with default marking). What we add is narrower: servicing
+  **one** registered duplicata held by several investors, with pro-rata pull claims and a recourse reserve that
+  anyone can apply after a default. The idea does **not** compete on registration or on credit.
 - A tokenised receivable offered to investors is a security in Brazil (CVM); the offer would go through an
   authorised platform. Cross-border investors paying in USDC fall under BCB Resolution 521/2025 (FX rules).
 - The contract trusts the registry hash and the seller's listing; it cannot prove the sale behind the duplicata.
