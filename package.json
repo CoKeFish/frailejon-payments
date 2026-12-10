@@ -9,8 +9,10 @@
     "build": "ctg build",
     "estimate": "ctg estimate deploy duplicata --network testnet --source deployer",
     "deploy": "ctg deploy --network testnet --source deployer",
-    "status": "ctg status --network testnet",
-    "smoke": "ctg smoke --network testnet --source deployer"
+    "status": "ctg status --network testnet --strict",
+    "smoke": "ctg smoke --network testnet --source deployer",
+    "setup": "node scripts/setup-accounts.mjs",
+    "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {
     "@caatinga/cli": "3.14.1",

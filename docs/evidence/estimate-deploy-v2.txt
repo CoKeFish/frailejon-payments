@@ -1,0 +1,11 @@
+# ctg estimate deploy duplicata (v2 WASM already on-chain) — 2026-12-10T03:49:23Z — git 878a5e5
+$ npx ctg estimate deploy duplicata --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: duplicata
+ℹ WASM: target\wasm32v1-none\release\duplicata.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 68611 stroops
+ℹ Total (estimate): 68711 stroops
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.
+
+WASM size: 22257 bytes
