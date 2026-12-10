@@ -1,0 +1,23 @@
+# ctg estimate deploy — 2026-12-10T00:07:59Z
+# 3.14.1 · stellar 28.0.0 (300aaf69ab100536678bdb641428b06f06b318ea)
+
+$ npx ctg estimate deploy duplicata --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: duplicata
+ℹ WASM: target\wasm32v1-none\release\duplicata.wasm
+⚠ Fee estimate unavailable: Command failed: stellar tx simulate --source-account deployer --network testnet AAAAAgAAAAAl320myKMbosWl8g3ugwdKEFBMWVYif5Tc5ubkBA9O+AAAAGQAXhuXAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAwAAAAAAAAAAAAAAACXfbSbIoxuixaXyDe6DB0oQUExZViJ/lNzm5uQED074Te5NNFzSvtw41MTu7hP/lXIqqlAPQKd73ilcucS7s2cAAAAAwC+KkKk+pa12MEgACyZ4iHIBzuImjO5Uk8YICfpt9ycAAAABAAAAEgAAAAFQRc1ewHKado/VrQJQWFLfTwKNzoMOWsUiCbpISDsvAQAAAAAAAAAAAAAAAA==
+⚠ Fee estimate unavailable — simulation did not produce a parseable transaction fee.
+
+$ npx ctg estimate deploy remesa --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: remesa
+ℹ WASM: target\wasm32v1-none\release\remesa.wasm
+⚠ Fee estimate unavailable: Command failed: stellar tx simulate --source-account deployer --network testnet AAAAAgAAAAAl320myKMbosWl8g3ugwdKEFBMWVYif5Tc5ubkBA9O+AAAAGQAXhuXAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAwAAAAAAAAAAAAAAACXfbSbIoxuixaXyDe6DB0oQUExZViJ/lNzm5uQED074VFpERo7zWdSwn15m+Bkkkw/7MbJWR79nvA5nZYL3gN0AAAAAvNj6ee3pB438BwLqQiDgAn4mGDRUWVcY5+ffnBffyMwAAAABAAAAEgAAAAFQRc1ewHKado/VrQJQWFLfTwKNzoMOWsUiCbpISDsvAQAAAAAAAAAAAAAAAA==
+⚠ Fee estimate unavailable — simulation did not produce a parseable transaction fee.
+
+$ npx ctg estimate deploy caucao --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: caucao
+ℹ WASM: target\wasm32v1-none\release\caucao.wasm
+⚠ Fee estimate unavailable: Command failed: stellar tx simulate --source-account deployer --network testnet AAAAAgAAAAAl320myKMbosWl8g3ugwdKEFBMWVYif5Tc5ubkBA9O+AAAAGQAXhuXAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAwAAAAAAAAAAAAAAACXfbSbIoxuixaXyDe6DB0oQUExZViJ/lNzm5uQED074C+0R247X/iI9imhzayBpNDDeg4TjpfytSl8+iyN9D9EAAAAAUxVVd69QjSIuypbLsCDvSBwmFJsaF1+GOAyQ5+PqCoYAAAABAAAAEgAAAAFQRc1ewHKado/VrQJQWFLfTwKNzoMOWsUiCbpISDsvAQAAAAAAAAAAAAAAAA==
+⚠ Fee estimate unavailable — simulation did not produce a parseable transaction fee.

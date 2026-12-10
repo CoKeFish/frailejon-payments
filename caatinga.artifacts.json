@@ -1,0 +1,72 @@
+{
+  "project": "frailejon-payments",
+  "networks": {
+    "testnet": {
+      "contracts": {
+        "duplicata": {
+          "contractId": "CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW",
+          "wasmHash": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727",
+          "deployedAt": "2026-12-10T00:08:43.507Z",
+          "sourcePath": "./contracts/duplicata",
+          "wasmPath": "./target/wasm32v1-none/release/duplicata.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "metadata": {
+            "gitCommit": "f7515201a7aa98c8b6043ed691d8e0d57dee8362",
+            "rustcVersion": "rustc 1.95.0 (59807616e 2026-04-14)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-10T00:08:43.505Z",
+            "checksum": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727"
+          }
+        },
+        "remesa": {
+          "contractId": "CCKHIDQZMB4MQDGWTN2IK6MK4U7FH37FF6VGBQ4SJL3Z3D6SBEK7UD7X",
+          "wasmHash": "bcd8fa79ede9078dfc0702ea4220e0027e26183454595718e7e7df9c17dfc8cc",
+          "deployedAt": "2026-12-10T00:08:51.936Z",
+          "sourcePath": "./contracts/remesa",
+          "wasmPath": "./target/wasm32v1-none/release/remesa.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "metadata": {
+            "gitCommit": "f7515201a7aa98c8b6043ed691d8e0d57dee8362",
+            "rustcVersion": "rustc 1.95.0 (59807616e 2026-04-14)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-10T00:08:51.934Z",
+            "checksum": "bcd8fa79ede9078dfc0702ea4220e0027e26183454595718e7e7df9c17dfc8cc"
+          }
+        },
+        "caucao": {
+          "contractId": "CD7HNCC2YOOCRGG7C4JE7LGZY66N6ZQM5PWTLGOIWZ6JJJIOOREUOQ23",
+          "wasmHash": "53155577af508d222eca96cbb020ef481c26149b1a175f86380c90e7e3ea0a86",
+          "deployedAt": "2026-12-10T00:09:03.116Z",
+          "sourcePath": "./contracts/caucao",
+          "wasmPath": "./target/wasm32v1-none/release/caucao.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "metadata": {
+            "gitCommit": "f7515201a7aa98c8b6043ed691d8e0d57dee8362",
+            "rustcVersion": "rustc 1.95.0 (59807616e 2026-04-14)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-10T00:09:03.115Z",
+            "checksum": "53155577af508d222eca96cbb020ef481c26149b1a175f86380c90e7e3ea0a86"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "duplicata": [],
+        "remesa": [],
+        "caucao": []
+      }
+    }
+  },
+  "version": 2
+}

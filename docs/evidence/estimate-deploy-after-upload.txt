@@ -1,0 +1,28 @@
+# ctg estimate deploy after the WASM is on-chain — 2026-12-10T00:09:12Z
+
+$ npx ctg estimate deploy duplicata --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: duplicata
+ℹ WASM: target\wasm32v1-none\release\duplicata.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 68386 stroops
+ℹ Total (estimate): 68486 stroops
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.
+
+$ npx ctg estimate deploy remesa --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: remesa
+ℹ WASM: target\wasm32v1-none\release\remesa.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 68382 stroops
+ℹ Total (estimate): 68482 stroops
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.
+
+$ npx ctg estimate deploy caucao --network testnet --source deployer
+ℹ Network: testnet (flag)
+ℹ Deploy estimate: caucao
+ℹ WASM: target\wasm32v1-none\release\caucao.wasm
+ℹ Inclusion fee: 100 stroops
+ℹ Resource fee: 68400 stroops
+ℹ Total (estimate): 68500 stroops
+⚠ Advisory estimate only — actual fees may differ under network congestion or contract complexity.

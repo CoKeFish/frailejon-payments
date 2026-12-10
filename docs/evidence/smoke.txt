@@ -1,0 +1,7 @@
+# ctg smoke — 2026-12-10T00:09:28Z
+# First run used a plain-string expect and failed: stdout is the JSON string with quotes. See docs/friction-log.md.
+ℹ Network: testnet (flag)
+✔ duplicata.token
+✔ remesa.token
+✔ caucao.token
+✔ Smoke passed (3 reads)

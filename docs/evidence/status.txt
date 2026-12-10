@@ -1,0 +1,32 @@
+✔ Project: frailejon-payments
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT   CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ─────────  ───────────  ─────────  ────────  ────────  ────
+ℹ duplicata  CDT5W…OVRW   c02f8a90   ✓         unknown   —
+ℹ remesa     CCKHI…UD7X   bcd8fa79   ✓         unknown   —
+ℹ caucao     CD7HN…OQ23   53155577   ✓         unknown   —
+⚠ Bindings unknown for duplicata (frontend bindings are not configured)
+⚠   Add a frontend section to caatinga.config.ts:
+⚠ 
+⚠     frontend: {
+⚠       bindingsOutput: "./src/contracts/generated"
+⚠     }
+⚠ 
+⚠   Bindings are written to that directory, one subdirectory per contract.
+⚠ Bindings unknown for remesa (frontend bindings are not configured)
+⚠   Add a frontend section to caatinga.config.ts:
+⚠ 
+⚠     frontend: {
+⚠       bindingsOutput: "./src/contracts/generated"
+⚠     }
+⚠ 
+⚠   Bindings are written to that directory, one subdirectory per contract.
+⚠ Bindings unknown for caucao (frontend bindings are not configured)
+⚠   Add a frontend section to caatinga.config.ts:
+⚠ 
+⚠     frontend: {
+⚠       bindingsOutput: "./src/contracts/generated"
+⚠     }
+⚠ 
+⚠   Bindings are written to that directory, one subdirectory per contract.

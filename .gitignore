@@ -1,8 +1,12 @@
 node_modules/
 target/
+test_snapshots/
 dist/
 .env
 .env.*
 !.env.example
 *.log
 .DS_Store
+
+# Local editor and assistant settings
+.claude/

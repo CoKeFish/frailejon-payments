@@ -1,0 +1,14 @@
+# ctg deploy — 2026-12-10T00:08:28Z
+$ npx ctg deploy --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] duplicata
+ℹ   Contract ID: CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW
+ℹ [deployed] remesa
+ℹ   Contract ID: CCKHIDQZMB4MQDGWTN2IK6MK4U7FH37FF6VGBQ4SJL3Z3D6SBEK7UD7X
+ℹ [deployed] caucao
+ℹ   Contract ID: CD7HNCC2YOOCRGG7C4JE7LGZY66N6ZQM5PWTLGOIWZ6JJJIOOREUOQ23
+ℹ Artifacts updated: caatinga.artifacts.json
+
+ℹ Bindings skipped (no frontend configured).
