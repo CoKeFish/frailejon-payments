@@ -1,6 +1,7 @@
-# Prototype A — On-chain servicing of a fractioned *duplicata*
+# On-chain servicing of a fractioned *duplicata* (chosen idea)
 
-Contract: `contracts/duplicata` · testnet `CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW`
+Contract: `contracts/duplicata` · testnet `CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3` (v2; v1
+`CDT5WHUA…OVRW` is kept in the artifact history) · settles in TBRL, a test-only BRL asset.
 
 ## The problem
 
@@ -8,14 +9,16 @@ In Brazil, a company that sells on credit issues a **duplicata**: a trade receiv
 owes me R$ 50,000 in 60 days"). SMEs sell these receivables at a discount to get cash now, usually to a FIDC
 (receivables investment fund) or a factoring company.
 
-Buying receivables is a solved, regulated, crowded market. Since 2026, duplicatas are registered with licensed
-registrars (B3, CERC, Núclea), which already prevent selling the same receivable twice, and tokenisers (Liqi, VERT,
-GCB; Mercado Bitcoin on Stellar) issue tokens for them.
+Buying receivables is a solved, regulated, crowded market. Electronic duplicatas are moving to licensed registrars
+(B3, CERC, Núclea), whose job includes preventing the same receivable from being sold twice; the registry started
+in assisted production with a small voluntary group in July 2026 and becomes mandatory from 2027. Tokenisers (Liqi,
+VERT, GCB; Mercado Bitcoin on Stellar) already issue tokens for receivables.
 
 What is **still done by hand is the servicing after the sale**: collecting from the debtor (*sacado*), splitting
 each collection pro rata among several holders, handling partial and late payments, declaring a default, and
 enforcing the seller's recourse (*coobrigação*: the seller buys the receivable back if the debtor does not pay).
-FIDCs crossed R$ 1 trillion in assets in 2026 and reconciliation "still runs into manual processes".
+FIDCs crossed R$ 1 trillion in net assets in 2026, and integration between participants still relies on manual
+processes (Capital Aberto, branded content published with a vendor; it gives no cost figure).
 
 **Who feels it:** the fund administrator / servicer and the investors who hold fractions. Not primarily the SME,
 whose main pain, the cost of credit, a contract cannot fix.
@@ -24,7 +27,7 @@ whose main pain, the cost of credit, a contract cannot fix.
 
 | Figure | Source | Checked |
 |---|---|---|
-| FIDCs above R$ 1 trillion in 2026; servicing and reconciliation still manual | [Capital Aberto, 2026-12-01](https://capitalaberto.com.br/insights/black-101/2026/12/fid-cs-chegam-a-r-1-trilhao-e-testam-limite-da-automacao) | Opened by the reviewer |
+| FIDCs above R$ 1 trillion in 2026; integration between participants still manual (branded content) | [Capital Aberto, 2026-12-01](https://capitalaberto.com.br/insights/black-101/2026/12/fid-cs-chegam-a-r-1-trilhao-e-testam-limite-da-automacao) | Opened by the reviewer |
 | Average cost of duplicata discounting for companies: 18.81 / 18.71 / 18.54 % a year (Aug/Sep/Oct 2026) | [BCB SGS series 27649](https://api.bcb.gov.br/dados/serie/bcdata.sgs.27649/dados/ultimos/3?formato=json) | Opened by the reviewer |
 | Duplicata registry timeline (assisted production Jul–Dec 2026; mandatory 2027–2028) | [MoneyTimes](https://www.moneytimes.com.br/as-vesperas-da-estreia-duplicata-escritural-ainda-engatinha-entre-empresas-fets/) | Opened by the reviewer |
 
@@ -34,11 +37,16 @@ whose main pain, the cost of credit, a contract cannot fix.
    on-chain (no company data).
 2. Investors buy fractions of the face value at a discount. If it is not fully funded by the deadline, each investor
    gets back exactly what they paid.
-3. The seller withdraws the funding.
+3. The seller withdraws the funding **minus a recourse reserve** (`reserve_bps`, e.g. 10 %) that stays locked in
+   the contract.
 4. The debtor pays in one go or in parts. Each investor **claims** their share of what has been collected (pull
    pattern), so an investor who cannot receive does not block the others.
-5. Past the due date with a balance outstanding, anyone can mark it **defaulted**; the seller can **repurchase** the
-   outstanding balance (recourse). The debtor can still pay after a default.
+5. Past the due date with a balance outstanding, anyone can mark it **defaulted** and **apply the reserve** to the
+   shortfall, without the seller's cooperation. The seller can **repurchase** the rest (recourse); the reserve is used
+   first. The debtor can still pay after a default.
+6. The seller gets back what is left of the reserve only once the duplicata is paid or repurchased.
+
+The same registrar reference cannot back two open listings, and a seller cannot list a duplicata drawn on itself.
 
 States: `Funding → FundingFailed | Active → PartiallyPaid → Paid | Defaulted → Paid | Repurchased`.
 
@@ -54,7 +62,11 @@ no dust is left. Investor cost rounds up, so the seller never receives less than
 | Debtor pays more than owed | Rejected (`ExceedsRemaining`) | `overpayment_is_rejected` |
 | Past due with balance | `Defaulted`, then seller repurchases | `default_then_repurchase_by_the_seller` |
 | Investor cannot receive (trustline not authorised) | Their claim fails; others claim; theirs waits | `investor_who_cannot_receive_does_not_block_the_others` |
-| Rounding with non-exact shares | Never overpays, no dust at the end | `rounding_never_leaves_dust_and_never_overpays` |
+| Rounding with non-exact shares | Exact pro-rata rounded down, no dust at the end | `rounding_never_leaves_dust_and_never_overpays` |
+| Default, seller does nothing | Anyone applies the reserve; investors claim it; debtor pays the rest late | `reserve_covers_investors_after_default_without_the_seller` |
+| Reserve larger than the shortfall | Covers it, status `Repurchased`, the rest goes back to the seller | `reserve_larger_than_the_shortfall_returns_the_rest_to_the_seller` |
+| Same duplicata listed twice | Rejected (`AlreadyListed`) until the first listing's funding lapses | `the_same_registered_duplicata_cannot_be_listed_twice` |
+| Seller draws on itself | Rejected (`InvalidParties`) | `invalid_inputs_are_rejected` |
 
 ## Competition and honest limits
 

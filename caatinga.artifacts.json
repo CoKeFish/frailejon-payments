@@ -4,22 +4,41 @@
     "testnet": {
       "contracts": {
         "duplicata": {
-          "contractId": "CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW",
-          "wasmHash": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727",
-          "deployedAt": "2026-12-10T00:08:43.507Z",
+          "contractId": "CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3",
+          "wasmHash": "87900d5adaa118666c5bf0550ef231896579efad19fa21b20aad6c7606e09f4f",
+          "deployedAt": "2026-12-10T03:26:02.105Z",
           "sourcePath": "./contracts/duplicata",
           "wasmPath": "./target/wasm32v1-none/release/duplicata.wasm",
           "dependencies": [],
           "resolvedDeployArgs": {
-            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+            "token": "CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG"
           },
+          "history": [
+            {
+              "contractId": "CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW",
+              "wasmHash": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727",
+              "deployedAt": "2026-12-10T00:08:43.507Z",
+              "supersededAt": "2026-12-10T03:26:02.105Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "gitCommit": "f7515201a7aa98c8b6043ed691d8e0d57dee8362",
+                "rustcVersion": "rustc 1.95.0 (59807616e 2026-04-14)",
+                "caatingaVersion": "3.14.1",
+                "network": "testnet",
+                "timestamp": "2026-12-10T00:08:43.505Z",
+                "checksum": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727"
+              }
+            }
+          ],
+          "upgradeStrategy": "redeploy",
           "metadata": {
-            "gitCommit": "f7515201a7aa98c8b6043ed691d8e0d57dee8362",
+            "gitCommit": "6e20c8696c1e378152f25ae7ce2a90ccc985bcf3",
             "rustcVersion": "rustc 1.95.0 (59807616e 2026-04-14)",
             "caatingaVersion": "3.14.1",
             "network": "testnet",
-            "timestamp": "2026-12-10T00:08:43.505Z",
-            "checksum": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727"
+            "timestamp": "2026-12-10T03:26:02.102Z",
+            "checksum": "87900d5adaa118666c5bf0550ef231896579efad19fa21b20aad6c7606e09f4f"
           }
         },
         "remesa": {
@@ -62,9 +81,7 @@
         }
       },
       "dependencyGraph": {
-        "duplicata": [],
-        "remesa": [],
-        "caucao": []
+        "duplicata": []
       }
     }
   },

@@ -1,0 +1,15 @@
+# ctg smoke + status (v2) — 2026-12-10T03:26:17Z
+$ npx ctg smoke --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ duplicata.token
+✔ duplicata.count
+✔ Smoke passed (2 reads)
+
+$ npx ctg status --network testnet --strict
+✔ Project: frailejon-payments
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT   CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ─────────  ───────────  ─────────  ────────  ────────  ────
+ℹ duplicata  CCLVY…Z4A3   87900d5a   ✓         fresh     —
+exit: 0

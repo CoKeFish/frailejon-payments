@@ -1,0 +1,20 @@
+# ctg build + ctg deploy duplicata --upgrade — 2026-12-10T03:25:47Z — git 6e20c86
+$ npx ctg build
+✔ Workspace built: <repo>
+ℹ   duplicata: ./target/wasm32v1-none/release/duplicata.wasm
+
+$ npx ctg deploy duplicata --upgrade --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] duplicata
+ℹ   Contract ID: CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   duplicata → ./bindings/duplicata
+
+ℹ Next:
+ℹ   npm run dev

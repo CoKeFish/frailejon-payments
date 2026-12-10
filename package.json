@@ -15,5 +15,8 @@
   "devDependencies": {
     "@caatinga/cli": "3.14.1",
     "@caatinga/core": "3.14.1"
+  },
+  "dependencies": {
+    "buffer": "^6.0.3"
   }
 }
