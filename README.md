@@ -155,6 +155,9 @@ npm run e2e                                   # the three runs, ~6 min; rewrites
 `npm run deploy:new` is needed because the repository's `caatinga.artifacts.json` already records our instance, so a
 plain `npm run deploy` prints `[skipped]`.
 
+This path was run from a clean clone with a new issuer and a new instance:
+[`docs/evidence/reproduce-clean-clone.txt`](docs/evidence/reproduce-clean-clone.txt).
+
 ## How Caatinga is used, and why it matters
 
 | Need | Caatinga feature | Where |

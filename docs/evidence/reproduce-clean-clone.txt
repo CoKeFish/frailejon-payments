@@ -1,0 +1,54 @@
+# Reproduction from a clean clone with a new test asset and a new instance — 2026-12-10T04:48:38Z
+# git clone + npm ci, then with TBRL_ISSUER=tbrl-issuer-repro: verify, status, build, asset, deploy:new, smoke, setup, e2e failed
+# The clone's caatinga.artifacts.json and evidence stay in the clone; this repository still points at the demo instance.
+
+== verify
+duplicata CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3 (from caatinga.artifacts.json)
+settlement asset SAC: CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG
+listings: 9
+
+== status
+ℹ CONTRACT   CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ─────────  ───────────  ─────────  ────────  ────────  ────
+ℹ duplicata  CCLVY…Z4A3   87900d5a   ✓         fresh     —
+== build
+✔ Workspace built: <clone>
+ℹ   duplicata: ./target/wasm32v1-none/release/duplicata.wasm
+== asset
+issuer tbrl-issuer-repro: GD4YEGMAIOHX6FDIH5F747FGL5ENFFVTY4AIXPECQZS526MWDE6ZFOJY
+asset TBRL:GD4YEGMAIOHX6FDIH5F747FGL5ENFFVTY4AIXPECQZS526MWDE6ZFOJY
+SAC   CAZ6OIMTRBF23YTRLJGFC6O3R5PHJW5VCAPMTQV7IHWQXFVF5YB4ZQC7
+
+caatinga.config.ts now settles in CAZ6OIMTRBF23YTRLJGFC6O3R5PHJW5VCAPMTQV7IHWQXFVF5YB4ZQC7.
+Next: npm run deploy:new && npm run setup && npm run e2e
+== deploy:new
+ℹ   Contract ID: CCOGY6YD2SR4S7N5UWAQIETFXKSA35LSB7KKQ73AGPS7AVXOHYQ7SWJR
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+✔ Bindings generated
+ℹ   duplicata → ./bindings/duplicata
+ℹ Next:
+ℹ   npm run dev
+== smoke
+✔ duplicata.token
+✔ duplicata.count
+✔ Smoke passed (2 reads)
+== setup
+inv1: adding TBRL trustline
+inv1    GAIET627YO23GMBRXSWU34VW6S7KUB5WQTTKBJ5SIWUOFJLIFA4S7JM3  200,000 TBRL
+inv2: adding TBRL trustline
+inv2    GDZTOBH5MAJ3HXARNEURHKFZXWUS4JLA5CECVIIVOLR5BBY2UCT6X3LR  200,000 TBRL
+inv3: adding TBRL trustline
+inv3    GBSH24ZCW3ACHZTTAUAEZFXZPMDVTI5TXLC5EVQOEVBUQ5P6YDENAPBU  200,000 TBRL
+== e2e failed
+ok    1 List a 50,000 TBRL duplicata for 48,500 TBRL, 10% reserve → 0  tx 182fd54f677a…
+ok    2 inv1 buys 20,000 of face value → 19,400 TBRL  tx ef42174e03ef…
+ok    3 Refund requested while funding is still open → Rejected as expected: Error(Contract, #7) FundingStillOpen
+ok    4 inv3 tries to invest after the deadline → Rejected as expected: Error(Contract, #5) FundingClosed
+ok    5 Seller tries to withdraw an unfunded duplicata → Rejected as expected: Error(Contract, #4) WrongStatus
+ok    6 A third party (deployer) triggers inv1's refund → 19,400 TBRL  tx 9bd4491b734b…
+ok    7 Second refund for the same investor → Rejected as expected: Error(Contract, #9) NothingToClaim
+ok    8 Final status → status FundingFailed; sold 20,000; collected 0; reserve 0 (used 0)
+Evidence written to docs\evidence\e2e-failed.md
+
