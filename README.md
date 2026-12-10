@@ -87,6 +87,7 @@ States: `Funding → Active → PartiallyPaid → Paid`, plus `FundingFailed`, `
 | Settlement asset | TBRL SAC [`CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG`](https://stellar.expert/explorer/testnet/contract/CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG): a test-only BRL asset issued by this project, with no value |
 | Deployer | [`GAS563JGZCRRXIWFUXZA33UDA5FBAUCMLFLCE74U3TTONZAEB5HPQ6UA`](https://stellar.expert/explorer/testnet/account/GAS563JGZCRRXIWFUXZA33UDA5FBAUCMLFLCE74U3TTONZAEB5HPQ6UA) |
 | Source of truth | [`caatinga.artifacts.json`](caatinga.artifacts.json), written by `ctg deploy` |
+| Commit hashes | The artifacts record pre-publication hashes; [`docs/git-history.md`](docs/git-history.md) maps them to published commits with identical contract code |
 
 ### End-to-end runs (every transaction linked)
 
@@ -184,5 +185,5 @@ docs/                  costs, compliance-and-risk, friction-log, ideas/, evidenc
 ## Explored alternatives
 
 We also prototyped two other ideas before choosing this one: a remittance payout guarantee and a rental-deposit
-escrow. They are in [`docs/ideas/`](docs/ideas/), with source code in commit `2041a73`. Their old entries remain in
+escrow. They are in [`docs/ideas/`](docs/ideas/), with source code in commit `b62cba7`. Their old entries remain in
 `caatinga.artifacts.json` (friction #15).

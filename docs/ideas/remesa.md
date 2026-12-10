@@ -1,7 +1,7 @@
 # Prototype B — Cash-out guarantee for remittance payout agents (Brazil → Bolivia)
 
 > **Explored alternative, not the submission.** It was prototyped, tested and deployed on testnet to compare
-> ideas, then dropped in favour of the duplicata. Its contract source is in commit `2041a73`.
+> ideas, then dropped in favour of the duplicata. Its contract source is in commit `b62cba7`.
 
 Contract: `contracts/remesa` · testnet `CCKHIDQZMB4MQDGWTN2IK6MK4U7FH37FF6VGBQ4SJL3Z3D6SBEK7UD7X`
 

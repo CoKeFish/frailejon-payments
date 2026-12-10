@@ -1,7 +1,7 @@
 # Prototype C — Rental deposit (*caução*) whose return does not depend on the landlord
 
 > **Explored alternative, not the submission.** It was prototyped, tested and deployed on testnet to compare
-> ideas, then dropped in favour of the duplicata. Its contract source is in commit `2041a73`.
+> ideas, then dropped in favour of the duplicata. Its contract source is in commit `b62cba7`.
 
 Contract: `contracts/caucao` · testnet `CD7HNCC2YOOCRGG7C4JE7LGZY66N6ZQM5PWTLGOIWZ6JJJIOOREUOQ23`
 
