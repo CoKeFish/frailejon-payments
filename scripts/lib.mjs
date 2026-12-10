@@ -16,7 +16,8 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const NETWORK = "testnet";
 export const UNIT = 10_000_000n; // 1 TBRL = 10^7 base units
 export const ASSET_CODE = "TBRL";
-export const ISSUER_ALIAS = "tbrl-issuer";
+// Override with TBRL_ISSUER=<alias> to use a different issuer identity.
+export const ISSUER_ALIAS = process.env.TBRL_ISSUER || "tbrl-issuer";
 export const PARTIES = ["pyme", "sacado", "inv1", "inv2", "inv3"];
 
 // The pinned CLI from devDependencies (its package does not export package.json, so use the path).
