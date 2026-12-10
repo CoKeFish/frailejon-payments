@@ -1,5 +1,8 @@
 # Prototype B — Cash-out guarantee for remittance payout agents (Brazil → Bolivia)
 
+> **Explored alternative, not the submission.** It was prototyped, tested and deployed on testnet to compare
+> ideas, then dropped in favour of the duplicata. Its contract source is in commit `2041a73`.
+
 Contract: `contracts/remesa` · testnet `CCKHIDQZMB4MQDGWTN2IK6MK4U7FH37FF6VGBQ4SJL3Z3D6SBEK7UD7X`
 
 ## The problem
@@ -59,5 +62,3 @@ States: `Locked → PartiallyClaimed → Claimed | Refunded`.
 - The code becomes visible on-chain after the first claim; only the named agent can use it (`require_auth`).
 - Sending stablecoins abroad from Brazil is an FX operation under BCB Resolution 521/2025; the sender would go
   through an authorised provider, and the agent would need a licence in Bolivia.
-
-Problem score estimated by the payments reviewer: 14/25 as is; 16–18 with a sourced figure for the agent's pain.

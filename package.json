@@ -7,7 +7,7 @@
     "doctor": "ctg doctor --network testnet --source deployer",
     "test": "cargo test --workspace",
     "build": "ctg build",
-    "estimate": "ctg estimate deploy duplicata --network testnet --source deployer && ctg estimate deploy remesa --network testnet --source deployer && ctg estimate deploy caucao --network testnet --source deployer",
+    "estimate": "ctg estimate deploy duplicata --network testnet --source deployer",
     "deploy": "ctg deploy --network testnet --source deployer",
     "status": "ctg status --network testnet",
     "smoke": "ctg smoke --network testnet --source deployer"

@@ -1,5 +1,8 @@
 # Prototype C — Rental deposit (*caução*) whose return does not depend on the landlord
 
+> **Explored alternative, not the submission.** It was prototyped, tested and deployed on testnet to compare
+> ideas, then dropped in favour of the duplicata. Its contract source is in commit `2041a73`.
+
 Contract: `contracts/caucao` · testnet `CD7HNCC2YOOCRGG7C4JE7LGZY66N6ZQM5PWTLGOIWZ6JJJIOOREUOQ23`
 
 ## The problem
@@ -61,6 +64,3 @@ States: `AwaitingDeposit → Active → Disputed → Settled`.
 - Garantia Investe (Loft/Warren/B3), QuintoAndar, CredPago, insurance guarantees; Trustless Work lists "security
   deposits" as a use case on Stellar.
 - No arbitration on-chain: an unresolved dispute returns to the tenant and the landlord's remedy is the court.
-
-Problem score estimated by the payments reviewer: 14–15/25; up to 17–18 with a sourced figure on unreturned
-deposits.

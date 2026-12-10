@@ -64,5 +64,3 @@ no dust is left. Investor cost rounds up, so the seller never receives less than
 - A tokenised receivable offered to investors is a security in Brazil (CVM); the offer would go through an
   authorised platform. Cross-border investors paying in USDC fall under BCB Resolution 521/2025 (FX rules).
 - The contract trusts the registry hash and the seller's listing; it cannot prove the sale behind the duplicata.
-
-Problem score estimated by the payments reviewer: ~16/25 after repositioning.

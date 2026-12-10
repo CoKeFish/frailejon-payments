@@ -1,0 +1,20 @@
+# Test asset TBRL setup (outside Caatinga) — 2026-12-10T03:24:57Z
+# stellar stellar 28.0.0 (300aaf69ab100536678bdb641428b06f06b318ea)
+
+$ stellar keys generate tbrl-issuer --fund --network testnet
+✅ Key saved with alias tbrl-issuer in "~/.config\\stellar\\identity\\tbrl-issuer.toml"
+✅ Account tbrl-issuer funded on "Test SDF Network ; September 2015"
+issuer: GDOSPH4GRXBE6PSHPXCV42WSMFL7OXATCPNSNOIOCCBERHIXVXBNYIYT
+
+$ stellar tx new set-options --source-account tbrl-issuer --set-revocable --network testnet
+ℹ️ Signing transaction: 636bfeb3cc1fd8a4ba8a9ff682280369af6c26271ec571f358f70628beb8dbe0
+
+$ stellar contract asset deploy --asset TBRL:GDOSPH4GRXBE6PSHPXCV42WSMFL7OXATCPNSNOIOCCBERHIXVXBNYIYT --source tbrl-issuer --network testnet
+ℹ️ Simulating transaction…
+ℹ️ Signing transaction: 01fe39267f11ea4a3df9e8fca6bd219b82663277eed166c4470d37283382cad4
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/01fe39267f11ea4a3df9e8fca6bd219b82663277eed166c4470d37283382cad4
+🔗 https://lab.stellar.org/r/testnet/contract/CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG
+✅ Deployed!
+CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG
