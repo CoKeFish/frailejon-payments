@@ -10,3 +10,6 @@ dist/
 
 # Local editor and assistant settings
 .claude/
+
+# Internal working notes (kept locally, not published)
+CLAUDE.md
