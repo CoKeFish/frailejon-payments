@@ -5,6 +5,8 @@ investors who funded it, and holds a locked reserve that partly covers them when
 deployed and operated with [Caatinga](https://github.com/Dione-b/caatinga), and every flow below has run on Stellar
 testnet.
 
+**Live page: [frailejon.rodion.com.co](https://frailejon.rodion.com.co)**: replay of the testnet runs and live reads of the contract.
+
 Submission of team **Frailejón** to the Caatinga Bounties *Payments & Real-World Assets* bounty (lane: payments and
 real assets, Brazil).
 
@@ -124,7 +126,8 @@ Listings #1–#4 are an earlier run of the same scripts, which is why balances d
 
 ## Web page
 
-`npm run web` opens a page (Vite, in [`web/`](web/)) that explains the problem, replays the three recorded runs step by
+Hosted at [frailejon.rodion.com.co](https://frailejon.rodion.com.co) (static nginx behind Traefik on our VPS; config
+in [`deploy/`](deploy/)). `npm run web` opens the same page locally (Vite, in [`web/`](web/)) that explains the problem, replays the three recorded runs step by
 step, with the duplicata's state and the link to every transaction, and reads every listing live from testnet with
 `@caatinga/client` and the generated bindings. It needs no wallet and signs nothing. `npm run web:build` writes a
 static copy to `web/dist`. The replay data comes from `docs/evidence/e2e-*.md` via

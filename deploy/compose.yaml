@@ -1,0 +1,27 @@
+# Static hosting of the web page (web/dist) behind the VPS's Traefik proxy (Coolify network).
+# No secrets: the page only reads public testnet data. Deploy with deploy/deploy.ps1.
+services:
+  frailejon:
+    image: nginx:alpine
+    container_name: frailejon-web
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 32m
+    networks: [coolify]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.middlewares.frailejon-https.redirectscheme.scheme: https
+      traefik.http.routers.frailejon-http.entrypoints: http
+      traefik.http.routers.frailejon-http.rule: Host(`frailejon.rodion.com.co`)
+      traefik.http.routers.frailejon-http.middlewares: frailejon-https
+      traefik.http.routers.frailejon.entrypoints: https
+      traefik.http.routers.frailejon.rule: Host(`frailejon.rodion.com.co`)
+      traefik.http.routers.frailejon.tls: "true"
+      traefik.http.routers.frailejon.tls.certresolver: letsencrypt
+      traefik.http.services.frailejon.loadbalancer.server.port: "80"
+networks:
+  coolify:
+    external: true
