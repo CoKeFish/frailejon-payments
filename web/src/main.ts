@@ -141,7 +141,7 @@ function ownership(v: DocView) {
     const flag = h.refunded ? "refunded" : h.frozen ? "frozen" : "";
     const owns = h.face.toLocaleString("en-US");
     const note = h.refunded ? "Refunded" : h.frozen ? "Frozen by the issuer" : `Received ${h.claimed.toLocaleString("en-US")}`;
-    return `<div class="seg inv${i + 1} ${flag}" style="--w:${pct}%;--paid:${paid}%">
+    return `<div class="seg inv${i + 1} ${flag}" style="--w:${pct}%;--paid:${paid / 100}">
       <span class="seg-fill" aria-hidden="true"></span>
       <span class="seg-name">Investor ${i + 1}</span>
       <span class="seg-meta">Owns ${owns}<br />${note}</span>
