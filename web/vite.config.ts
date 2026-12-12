@@ -9,5 +9,6 @@ export default defineConfig({
   base: "./",
   define: { global: "globalThis" },
   server: { fs: { allow: [repoRoot] } },
-  build: { outDir: "dist", emptyOutDir: true, target: "es2022" },
+  // The live-read chunk (Stellar SDK, ~680 kB) is loaded lazily after the page renders.
+  build: { outDir: "dist", emptyOutDir: true, target: "es2022", chunkSizeWarningLimit: 800 },
 });
