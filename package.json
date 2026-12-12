@@ -15,14 +15,18 @@
     "e2e": "node scripts/e2e.mjs",
     "deploy:new": "ctg deploy duplicata --upgrade --network testnet --source deployer",
     "asset": "node scripts/create-test-asset.mjs",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "web": "node scripts/web-data.mjs && vite --config web/vite.config.ts",
+    "web:build": "node scripts/web-data.mjs && vite build --config web/vite.config.ts"
   },
   "devDependencies": {
     "@caatinga/cli": "3.14.1",
     "@caatinga/client": "3.14.1",
     "@caatinga/core": "3.14.1",
+    "@fontsource-variable/archivo": "5.3.1",
     "@stellar/stellar-sdk": "17.5.0",
     "buffer": "6.0.3",
-    "tsx": "4.23.15"
+    "tsx": "4.23.15",
+    "vite": "8.4.2"
   }
 }

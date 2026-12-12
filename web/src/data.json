@@ -1,0 +1,2168 @@
+{
+  "network": "testnet",
+  "contractId": "CCLVYQ6ZJDSFBUQPZSLV3SFRENLHPNZ6C7SK3JWV2PRVGFKMJGA4Z4A3",
+  "wasmHash": "87900d5adaa118666c5bf0550ef231896579efad19fa21b20aad6c7606e09f4f",
+  "deployedAt": "2026-12-10T03:26:02.105Z",
+  "previous": [
+    {
+      "contractId": "CDT5WHUACSOE7JNLDFX25DOQ5L6D7F6LCT7TGMK3QXFKYLHMVT27OVRW",
+      "wasmHash": "c02f8a90a93ea5ad763048000b2678887201cee2268cee5493c60809fa6df727",
+      "reason": "upgrade"
+    }
+  ],
+  "token": "CBZKFLM76F7WXTM4KUNBNUXPK556XR2AMP2HHLAAH4WAUWU5E32KH2IG",
+  "deployer": "GAS563JGZCRRXIWFUXZA33UDA5FBAUCMLFLCE74U3TTONZAEB5HPQ6UA",
+  "parties": {
+    "pyme": "GCGGFZAY5YKNVDOWC2JQVLDRQRKKZUSGPFZY7NMNDNPXOYA54FCXJCGF",
+    "sacado": "GDBTD3DKRJQZHHEAOUPSUIXDP4IYUTHC754IKMFWYGAWSLUDK4XIICU5",
+    "inv1": "GAIET627YO23GMBRXSWU34VW6S7KUB5WQTTKBJ5SIWUOFJLIFA4S7JM3",
+    "inv2": "GDZTOBH5MAJ3HXARNEURHKFZXWUS4JLA5CECVIIVOLR5BBY2UCT6X3LR",
+    "inv3": "GBSH24ZCW3ACHZTTAUAEZFXZPMDVTI5TXLC5EVQOEVBUQ5P6YDENAPBU"
+  },
+  "runs": [
+    {
+      "key": "paid",
+      "title": "The debtor pays",
+      "summary": "A seller (pyme) lists a registered duplicata; three investors fund it; the debtor (sacado) pays in two parts. In between, the asset issuer freezes inv3's trustline (as a compliance freeze or a broken wallet would): inv3 cannot claim, the others are not blocked, and inv3 claims once unfrozen.",
+      "ranAt": "2026-12-10T03:49:08.311Z",
+      "file": "docs/evidence/e2e-paid.md",
+      "steps": [
+        {
+          "n": 1,
+          "text": "List a 50,000 TBRL duplicata for 48,500 TBRL, 10% reserve",
+          "signer": "pyme",
+          "result": "6",
+          "kind": "tx",
+          "hash": "afa07e94df05b035bf863c6cb7de5547dec7f2d6ffb8ff3036454adf30cd9354",
+          "fee": 3621643,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 0,
+            "raised": 0,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 2,
+          "text": "List the same registered duplicata again",
+          "signer": "pyme",
+          "result": "Rejected as expected: Error(Contract, #12) AlreadyListed",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 12,
+            "name": "AlreadyListed",
+            "note": null
+          },
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 0,
+            "raised": 0,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "text": "inv1 buys 25,000 of face value",
+          "signer": "inv1",
+          "result": "24,250 TBRL",
+          "kind": "tx",
+          "hash": "4b5ea46dd67c75641df40ff2ad1ffb38774cc3961a48a7da9ec8c75956c3b68b",
+          "fee": 1129874,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 25000,
+            "raised": 24250,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 4,
+          "text": "inv2 buys 15,000 of face value",
+          "signer": "inv2",
+          "result": "14,550 TBRL",
+          "kind": "tx",
+          "hash": "117f6b45526fcbea031db71f49053a38eeba6ee3620bba71dfcd89ebda37cdfa",
+          "fee": 1129874,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 40000,
+            "raised": 38800,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 5,
+          "text": "inv3 tries to buy 15,000 (only 10,000 left)",
+          "signer": "inv3",
+          "result": "Rejected as expected: Error(Contract, #6) ExceedsRemaining",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 6,
+            "name": "ExceedsRemaining",
+            "note": null
+          },
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 40000,
+            "raised": 38800,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 6,
+          "text": "inv3 buys the remaining 10,000",
+          "signer": "inv3",
+          "result": "9,700 TBRL",
+          "kind": "tx",
+          "hash": "b887bd7c999f491cbb5db0ef304b48ad84b2edad03cc272a3715d3aa5477088e",
+          "fee": 1129875,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Active",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 0,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 7,
+          "text": "Status after funding",
+          "signer": null,
+          "result": "status Active; sold 50,000; collected 0; reserve 4,850 (used 0)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Active",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 0,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 8,
+          "text": "Seller withdraws the funding minus the 4,850 reserve",
+          "signer": "pyme",
+          "result": "43,650 TBRL",
+          "kind": "tx",
+          "hash": "6969232581b6933320883ffc81a2a5b541aff3c1b27c2f26d1e67b15452fbb88",
+          "fee": 8915,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Active",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 0,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 9,
+          "text": "Debtor pays 20,000 (partial)",
+          "signer": "sacado",
+          "result": "status PartiallyPaid; sold 50,000; collected 20,000; reserve 4,850 (used 0)",
+          "kind": "tx",
+          "hash": "91986e08366f656332d0a559141a2c151061998ede6b27e11a3c6ad4b94f9536",
+          "fee": 43584,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 20000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 10,
+          "text": "inv1 can claim now (25,000 / 50,000 of 20,000)",
+          "signer": null,
+          "result": "10,000 TBRL",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 20000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 11,
+          "text": "inv1 claims its share of the partial payment",
+          "signer": "inv1",
+          "result": "10,000 TBRL",
+          "kind": "tx",
+          "hash": "e784bd89ab235aaa1720b8e620c068adda5753e76bac04d63721decdc80ea8f8",
+          "fee": 9039,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 20000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 12,
+          "text": "Debtor tries to pay 30,001 (more than owed)",
+          "signer": "sacado",
+          "result": "Rejected as expected: Error(Contract, #6) ExceedsRemaining",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 6,
+            "name": "ExceedsRemaining",
+            "note": null
+          },
+          "state": {
+            "id": 6,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 20000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 13,
+          "text": "Debtor pays the remaining 30,000",
+          "signer": "sacado",
+          "result": "status Paid; sold 50,000; collected 50,000; reserve 4,850 (used 0)",
+          "kind": "tx",
+          "hash": "bef3b4ed3b105c5704caad7befaadb88607767ec4cbfddd24997dc9173b08047",
+          "fee": 11134,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 14,
+          "text": "Issuer freezes inv3's TBRL trustline (Stellar CLI)",
+          "signer": "tbrl-issuer",
+          "result": "done",
+          "kind": "tx",
+          "hash": "030f426e53765d5c0d93f1915ebb38dbdc2b16e526ec6c29145de30c5200fac9",
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": true
+              }
+            }
+          }
+        },
+        {
+          "n": 15,
+          "text": "inv3 tries to claim while frozen",
+          "signer": "inv3",
+          "result": "Rejected as expected: Error(Contract, #11) BalanceDeauthorizedError (asset contract: trustline frozen)",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 11,
+            "name": "BalanceDeauthorizedError",
+            "note": "asset contract: trustline frozen"
+          },
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": true
+              }
+            }
+          }
+        },
+        {
+          "n": 16,
+          "text": "inv2 claims: not blocked by inv3",
+          "signer": "inv2",
+          "result": "15,000 TBRL",
+          "kind": "tx",
+          "hash": "963375e84ce3eff66654a1ca80d8e0c077f02f3361eefa57b39c2eb188a73a50",
+          "fee": 9036,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": true
+              }
+            }
+          }
+        },
+        {
+          "n": 17,
+          "text": "inv3's 10,000 waits in the contract",
+          "signer": null,
+          "result": "10,000 TBRL",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": true
+              }
+            }
+          }
+        },
+        {
+          "n": 18,
+          "text": "Issuer unfreezes inv3 (Stellar CLI)",
+          "signer": "tbrl-issuer",
+          "result": "done",
+          "kind": "tx",
+          "hash": "4bf3aef821b460281a33fc31cf036a916d6e7d3fb24443e15ddd579fc5f8a9ed",
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 19,
+          "text": "inv3 claims",
+          "signer": "inv3",
+          "result": "10,000 TBRL",
+          "kind": "tx",
+          "hash": "927781455711b42743e7c519e30fd6859626e7c51fa48d9ff1b9bda39f57e853",
+          "fee": 9036,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 20,
+          "text": "inv1 claims the rest",
+          "signer": "inv1",
+          "result": "15,000 TBRL",
+          "kind": "tx",
+          "hash": "2b099abb9da5c20be84d95ceaac903b4d12aa047fc4d6974b0fdce4c0cd2d30c",
+          "fee": 9036,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 21,
+          "text": "Seller gets the reserve back (duplicata paid)",
+          "signer": "pyme",
+          "result": "4,850 TBRL",
+          "kind": "tx",
+          "hash": "320120ecaf197b9ef71da7821dcbec420b65c75b7c678c9f5e07061a2541f059",
+          "fee": 8816,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": true,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 22,
+          "text": "Final status",
+          "signer": null,
+          "result": "status Paid; sold 50,000; collected 50,000; reserve 4,850 (used 0)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": true,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        }
+      ],
+      "balances": [
+        {
+          "party": "pyme",
+          "before": 257000,
+          "after": 305500,
+          "change": 48500
+        },
+        {
+          "party": "sacado",
+          "before": 140000,
+          "after": 90000,
+          "change": -50000
+        },
+        {
+          "party": "inv1",
+          "before": 201500,
+          "after": 202250,
+          "change": 750
+        },
+        {
+          "party": "inv2",
+          "before": 200900,
+          "after": 201350,
+          "change": 450
+        },
+        {
+          "party": "inv3",
+          "before": 200600,
+          "after": 200900,
+          "change": 300
+        }
+      ],
+      "expected": "the seller nets 48,500 (43,650 at withdrawal + 4,850 reserve); the debtor pays 50,000; inv1/inv2/inv3 earn 750 / 450 / 300 (the 3% discount, pro rata)."
+    },
+    {
+      "key": "default",
+      "title": "The debtor defaults",
+      "summary": "The debtor pays 10,000 of 50,000 and stops. After the due date an investor marks the duplicata defaulted and applies the 4,850 recourse reserve; investors claim it straight away. The seller then repurchases the rest.",
+      "ranAt": "2026-12-10T03:50:31.798Z",
+      "file": "docs/evidence/e2e-default.md",
+      "steps": [
+        {
+          "n": 1,
+          "text": "List a 50,000 TBRL duplicata for 48,500 TBRL, 10% reserve",
+          "signer": "pyme",
+          "result": "7",
+          "kind": "tx",
+          "hash": "5c3ff7854d0b55ce556cfd75dba3cfa4136e750e208ca3ff72ea8305cf8b76f8",
+          "fee": 3621643,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 0,
+            "raised": 0,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 2,
+          "text": "inv1 buys 25,000 of face value",
+          "signer": "inv1",
+          "result": "24,250 TBRL",
+          "kind": "tx",
+          "hash": "abe9589f99e3787466a46978422997fcd1240b152215c1b0c05af0adca2526d8",
+          "fee": 1129874,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 25000,
+            "raised": 24250,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "text": "inv2 buys 15,000 of face value",
+          "signer": "inv2",
+          "result": "14,550 TBRL",
+          "kind": "tx",
+          "hash": "ae62afb29b76cf4b3c1b7b7f310f0be8160bf7608496d229a9ef0d37d4a1cb04",
+          "fee": 1129874,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 40000,
+            "raised": 38800,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 4,
+          "text": "inv3 buys 10,000 of face value",
+          "signer": "inv3",
+          "result": "9,700 TBRL",
+          "kind": "tx",
+          "hash": "07aac6e6b7aa911b8dee84c0cbc3817f629ba0eb8a3694d87e2d745cc3e12f3f",
+          "fee": 1129875,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Active",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 0,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 5,
+          "text": "Seller withdraws the funding minus the reserve",
+          "signer": "pyme",
+          "result": "43,650 TBRL",
+          "kind": "tx",
+          "hash": "521276e5b76aa590907e1f708922cb6f08d98e28195d078fa1b8da770564fc2d",
+          "fee": 8915,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Active",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 0,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 6,
+          "text": "Debtor pays 10,000 (partial)",
+          "signer": "sacado",
+          "result": "status PartiallyPaid; sold 50,000; collected 10,000; reserve 4,850 (used 0)",
+          "kind": "tx",
+          "hash": "ea950f75b064e1e79f60bb58ce3bc46ca4a70ee49b3d026bbbc74b0a52e4bfab",
+          "fee": 43584,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 10000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 7,
+          "text": "inv2 tries to mark it defaulted before the due date",
+          "signer": "inv2",
+          "result": "Rejected as expected: Error(Contract, #10) NotOverdue",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 10,
+            "name": "NotOverdue",
+            "note": null
+          },
+          "state": {
+            "id": 7,
+            "status": "PartiallyPaid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 10000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 8,
+          "text": "inv2 marks it defaulted (anyone can)",
+          "signer": "inv2",
+          "result": "status Defaulted; sold 50,000; collected 10,000; reserve 4,850 (used 0)",
+          "kind": "tx",
+          "hash": "a15fd6226cfa8284873167c4593519f46bb52f92b9361a2302eb518850860d97",
+          "fee": 5440,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Defaulted",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 10000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 9,
+          "text": "inv1 applies the reserve (no seller signature)",
+          "signer": "inv1",
+          "result": "status Defaulted; sold 50,000; collected 14,850; reserve 4,850 (used 4,850)",
+          "kind": "tx",
+          "hash": "249d794e5f9b6592a3bd363d2d969204d6075c730377f8f9a9f068dfbbfeb855",
+          "fee": 5636,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Defaulted",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 14850,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 10,
+          "text": "inv1 claims: half of 14,850",
+          "signer": "inv1",
+          "result": "7,425 TBRL",
+          "kind": "tx",
+          "hash": "4ab908dd787197d75b7f6350d2cbb8c6ae4885a34987a616dd039bb4b945d17b",
+          "fee": 9039,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Defaulted",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 14850,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 7425,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 11,
+          "text": "Seller repurchases: pays 35,150, the reserve covered the rest",
+          "signer": "pyme",
+          "result": "status Repurchased; sold 50,000; collected 50,000; reserve 4,850 (used 4,850)",
+          "kind": "tx",
+          "hash": "7a32768b63f4ddb59469107e91097a11981aa5385be2cf58cc807c8eee6b36af",
+          "fee": 10831,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 7425,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 12,
+          "text": "inv1 claims the rest",
+          "signer": "inv1",
+          "result": "17,575 TBRL",
+          "kind": "tx",
+          "hash": "58ba14fb5e62b17b079c3269776ef3753e41ca61f4a0ab35bfe15a33235c6e91",
+          "fee": 9037,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 13,
+          "text": "inv2 claims",
+          "signer": "inv2",
+          "result": "15,000 TBRL",
+          "kind": "tx",
+          "hash": "40824e015c0a11382f773770a380735c5db4b3231a63e41ba2f3ad204fa5ca9b",
+          "fee": 9037,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 14,
+          "text": "inv3 claims",
+          "signer": "inv3",
+          "result": "10,000 TBRL",
+          "kind": "tx",
+          "hash": "e0f227620e81cffe92d3301ef7fd80c78062f5c67766dc1213f49a55f9be51cb",
+          "fee": 9037,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 15,
+          "text": "Seller tries to get the (used) reserve back",
+          "signer": "pyme",
+          "result": "Rejected as expected: Error(Contract, #14) NoReserve",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 14,
+            "name": "NoReserve",
+            "note": null
+          },
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 16,
+          "text": "Final status",
+          "signer": null,
+          "result": "status Repurchased; sold 50,000; collected 50,000; reserve 4,850 (used 4,850)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        }
+      ],
+      "balances": [
+        {
+          "party": "pyme",
+          "before": 305500,
+          "after": 314000,
+          "change": 8500
+        },
+        {
+          "party": "sacado",
+          "before": 90000,
+          "after": 80000,
+          "change": -10000
+        },
+        {
+          "party": "inv1",
+          "before": 202250,
+          "after": 203000,
+          "change": 750
+        },
+        {
+          "party": "inv2",
+          "before": 201350,
+          "after": 201800,
+          "change": 450
+        },
+        {
+          "party": "inv3",
+          "before": 200900,
+          "after": 201200,
+          "change": 300
+        }
+      ],
+      "expected": "investors are made whole (750 / 450 / 300 gain); the seller nets 48,500 − 40,000 = 8,500; the debtor paid 10,000 and still owes the seller 40,000 off-chain (the seller now holds the claim)."
+    },
+    {
+      "key": "failed",
+      "title": "Funding falls short",
+      "summary": "Only 20,000 of 50,000 is bought before the funding deadline. Nobody can invest afterwards, the seller cannot withdraw, and anyone can trigger each investor's refund.",
+      "ranAt": "2026-12-10T03:54:01.971Z",
+      "file": "docs/evidence/e2e-failed.md",
+      "steps": [
+        {
+          "n": 1,
+          "text": "List a 50,000 TBRL duplicata for 48,500 TBRL, 10% reserve",
+          "signer": "pyme",
+          "result": "8",
+          "kind": "tx",
+          "hash": "d46aa2a03681a644a423c8ec2fb004566ddb86844a302ddb214cb50de329f4ff",
+          "fee": 3621643,
+          "error": null,
+          "state": {
+            "id": 8,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 0,
+            "raised": 0,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 2,
+          "text": "inv1 buys 20,000 of face value",
+          "signer": "inv1",
+          "result": "19,400 TBRL",
+          "kind": "tx",
+          "hash": "1e1a01c3fa8bb21403ca95c1e47de3df919bef0a12482dfb899db9413c8a774e",
+          "fee": 1130794,
+          "error": null,
+          "state": {
+            "id": 8,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "text": "Refund requested while funding is still open",
+          "signer": "inv2",
+          "result": "Rejected as expected: Error(Contract, #7) FundingStillOpen",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 7,
+            "name": "FundingStillOpen",
+            "note": null
+          },
+          "state": {
+            "id": 8,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 4,
+          "text": "inv3 tries to invest after the deadline",
+          "signer": "inv3",
+          "result": "Rejected as expected: Error(Contract, #5) FundingClosed",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 5,
+            "name": "FundingClosed",
+            "note": null
+          },
+          "state": {
+            "id": 8,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 5,
+          "text": "Seller tries to withdraw an unfunded duplicata",
+          "signer": "pyme",
+          "result": "Rejected as expected: Error(Contract, #4) WrongStatus",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 4,
+            "name": "WrongStatus",
+            "note": null
+          },
+          "state": {
+            "id": 8,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 6,
+          "text": "A third party (deployer) triggers inv1's refund",
+          "signer": "deployer",
+          "result": "19,400 TBRL",
+          "kind": "tx",
+          "hash": "d89f58bcd9145a81f87ee71210045c1c6af8f4b72111964eab9b4db39b16192b",
+          "fee": 43232,
+          "error": null,
+          "state": {
+            "id": 8,
+            "status": "FundingFailed",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": true,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 7,
+          "text": "Second refund for the same investor",
+          "signer": "deployer",
+          "result": "Rejected as expected: Error(Contract, #9) NothingToClaim",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 9,
+            "name": "NothingToClaim",
+            "note": null
+          },
+          "state": {
+            "id": 8,
+            "status": "FundingFailed",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": true,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        },
+        {
+          "n": 8,
+          "text": "Final status",
+          "signer": null,
+          "result": "status FundingFailed; sold 20,000; collected 0; reserve 0 (used 0)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "state": {
+            "id": 8,
+            "status": "FundingFailed",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": true,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            }
+          }
+        }
+      ],
+      "balances": [
+        {
+          "party": "pyme",
+          "before": 314000,
+          "after": 314000,
+          "change": 0
+        },
+        {
+          "party": "sacado",
+          "before": 80000,
+          "after": 80000,
+          "change": 0
+        },
+        {
+          "party": "inv1",
+          "before": 203000,
+          "after": 203000,
+          "change": 0
+        },
+        {
+          "party": "inv2",
+          "before": 201800,
+          "after": 201800,
+          "change": 0
+        },
+        {
+          "party": "inv3",
+          "before": 201200,
+          "after": 201200,
+          "change": 0
+        }
+      ],
+      "expected": "every balance back where it started."
+    }
+  ]
+}

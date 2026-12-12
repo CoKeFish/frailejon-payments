@@ -13,3 +13,4 @@ dist/
 
 # Internal working notes (kept locally, not published)
 CLAUDE.md
+web/dist
