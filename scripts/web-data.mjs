@@ -81,6 +81,11 @@ function parseRun({ key, file, title }) {
     reserveReleased: false,
     holders: { inv1: { face: 0, claimed: 0, refunded: false, frozen: false }, inv2: { face: 0, claimed: 0, refunded: false, frozen: false }, inv3: { face: 0, claimed: 0, refunded: false, frozen: false } },
   };
+  // Wallets of the parties and the money held by the contract, for the flow diagram.
+  const wallets = Object.fromEntries(balances.map((b) => [b.party, b.before]));
+  const start = { ...wallets };
+  let vault = 0;
+  let paidByDebtor = 0;
   for (const s of steps) {
     const t = s.text;
     const ok = s.kind !== "rejected";
@@ -120,8 +125,51 @@ function parseRun({ key, file, title }) {
       }
       if (state.status === "FundingFailed") state.reserve = 0;
     }
+    // Who moved what in this step.
+    const textAmount = (re) => num(t.match(re)?.[1] ?? "");
+    let move = null;
+    let mm;
+    if (/^List/.test(t)) move = { from: "pyme", to: "contract", label: "lists it" };
+    else if ((mm = t.match(/^(inv\d) (?:tries to )?(?:buys?|invest)/))) move = { from: mm[1], to: "contract", amount: ok ? num(s.result) : null, label: "buys" };
+    else if (/Seller (?:tries to withdraw|withdraws)/.test(t)) move = { from: "contract", to: "pyme", amount: ok ? num(s.result) : null, label: "withdraws" };
+    else if (/^Debtor (?:tries to pay|pays)/.test(t)) move = { from: "sacado", to: "contract", amount: textAmount(/pays? (?:the remaining )?([\d,]+)/), label: "pays" };
+    else if ((mm = t.match(/^(inv\d) (?:tries to claim|claims)/))) move = { from: "contract", to: mm[1], amount: ok ? num(s.result) : null, label: "claims" };
+    else if (/reserve back/.test(t)) move = { from: "contract", to: "pyme", amount: ok ? num(s.result) : null, label: "reserve back" };
+    else if (/repurchases/.test(t)) move = { from: "pyme", to: "contract", amount: textAmount(/pays ([\d,]+)/), label: "buys it back" };
+    else if ((mm = t.match(/(inv\d)'s refund/))) move = { from: "contract", to: mm[1], amount: num(s.result), label: "refund" };
+    else if (/^Second refund/.test(t)) move = { from: "contract", to: "inv1", amount: null, label: "refund again" };
+    else if (/^Refund requested/.test(t)) move = { from: s.signer, to: "contract", amount: null, label: "asks for a refund" };
+    else if (/mark/.test(t)) move = { from: s.signer, to: "contract", amount: null, label: "declares default" };
+    else if (/applies the reserve/.test(t)) move = { from: s.signer, to: "contract", amount: null, label: "applies the reserve" };
+    else if ((mm = t.match(/(un)?freezes (inv\d)/))) move = { from: "issuer", to: mm[2], amount: null, label: mm[1] ? "unfreezes" : "freezes" };
+    if (move) {
+      move.blocked = !ok;
+      if (ok && s.kind === "tx" && move.amount) {
+        if (move.from === "contract") vault -= move.amount;
+        else wallets[move.from] -= move.amount;
+        if (move.to === "contract") vault += move.amount;
+        else wallets[move.to] += move.amount;
+        if (move.from === "sacado") paidByDebtor += move.amount;
+      }
+    }
+    s.move = move;
+
+    const claimed = Object.values(state.holders).reduce((a, h) => a + h.claimed, 0);
+    const reserveHeld = state.reserveReleased ? 0 : state.reserve - state.reserveUsed;
+    const forInvestors = state.collected - claimed;
+    const sale = vault - reserveHeld - forInvestors;
+    if (sale < 0 || reserveHeld < 0 || forInvestors < 0) throw new Error(`${key} step ${s.n}: pockets do not add up`);
+    state.pockets = { sale, reserve: reserveHeld, forInvestors, total: vault };
+    state.delta = Object.fromEntries(Object.keys(wallets).map((k) => [k, wallets[k] - start[k]]));
+    state.paidByDebtor = paidByDebtor;
     s.state = structuredClone(state);
   }
+
+  // The replay must land exactly on the balances the run recorded.
+  for (const b of balances) {
+    if (wallets[b.party] !== b.after) throw new Error(`${key}: replayed ${b.party} = ${wallets[b.party]}, evidence says ${b.after}`);
+  }
+  if (vault !== 0) throw new Error(`${key}: ${vault} TBRL left in the contract at the end of the replay`);
 
   return { key, title, summary, ranAt, file: `docs/evidence/${file}`, steps, balances, expected };
 }

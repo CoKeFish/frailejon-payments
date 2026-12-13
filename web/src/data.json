@@ -36,52 +36,11 @@
           "hash": "afa07e94df05b035bf863c6cb7de5547dec7f2d6ffb8ff3036454adf30cd9354",
           "fee": 3621643,
           "error": null,
-          "state": {
-            "id": 6,
-            "status": "Funding",
-            "face": 50000,
-            "price": 48500,
-            "sold": 0,
-            "raised": 0,
-            "collected": 0,
-            "reserve": 0,
-            "reserveUsed": 0,
-            "withdrawn": 0,
-            "reserveReleased": false,
-            "holders": {
-              "inv1": {
-                "face": 0,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv2": {
-                "face": 0,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv3": {
-                "face": 0,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              }
-            }
-          }
-        },
-        {
-          "n": 2,
-          "text": "List the same registered duplicata again",
-          "signer": "pyme",
-          "result": "Rejected as expected: Error(Contract, #12) AlreadyListed",
-          "kind": "rejected",
-          "hash": null,
-          "fee": null,
-          "error": {
-            "code": 12,
-            "name": "AlreadyListed",
-            "note": null
+          "move": {
+            "from": "pyme",
+            "to": "contract",
+            "label": "lists it",
+            "blocked": false
           },
           "state": {
             "id": 6,
@@ -114,7 +73,88 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
+          }
+        },
+        {
+          "n": 2,
+          "text": "List the same registered duplicata again",
+          "signer": "pyme",
+          "result": "Rejected as expected: Error(Contract, #12) AlreadyListed",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 12,
+            "name": "AlreadyListed",
+            "note": null
+          },
+          "move": {
+            "from": "pyme",
+            "to": "contract",
+            "label": "lists it",
+            "blocked": true
+          },
+          "state": {
+            "id": 6,
+            "status": "Funding",
+            "face": 50000,
+            "price": 48500,
+            "sold": 0,
+            "raised": 0,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -126,6 +166,13 @@
           "hash": "4b5ea46dd67c75641df40ff2ad1ffb38774cc3961a48a7da9ec8c75956c3b68b",
           "fee": 1129874,
           "error": null,
+          "move": {
+            "from": "inv1",
+            "to": "contract",
+            "amount": 24250,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Funding",
@@ -157,7 +204,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 24250,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 24250
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -169,6 +230,13 @@
           "hash": "117f6b45526fcbea031db71f49053a38eeba6ee3620bba71dfcd89ebda37cdfa",
           "fee": 1129874,
           "error": null,
+          "move": {
+            "from": "inv2",
+            "to": "contract",
+            "amount": 14550,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Funding",
@@ -200,7 +268,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 38800,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 38800
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -216,6 +298,13 @@
             "name": "ExceedsRemaining",
             "note": null
           },
+          "move": {
+            "from": "inv3",
+            "to": "contract",
+            "amount": null,
+            "label": "buys",
+            "blocked": true
+          },
           "state": {
             "id": 6,
             "status": "Funding",
@@ -247,7 +336,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 38800,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 38800
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -259,6 +362,13 @@
           "hash": "b887bd7c999f491cbb5db0ef304b48ad84b2edad03cc272a3715d3aa5477088e",
           "fee": 1129875,
           "error": null,
+          "move": {
+            "from": "inv3",
+            "to": "contract",
+            "amount": 9700,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Active",
@@ -290,7 +400,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 43650,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 48500
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -302,6 +426,7 @@
           "hash": null,
           "fee": null,
           "error": null,
+          "move": null,
           "state": {
             "id": 6,
             "status": "Active",
@@ -333,7 +458,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 43650,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 48500
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -345,6 +484,13 @@
           "hash": "6969232581b6933320883ffc81a2a5b541aff3c1b27c2f26d1e67b15452fbb88",
           "fee": 8915,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "pyme",
+            "amount": 43650,
+            "label": "withdraws",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Active",
@@ -376,7 +522,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 4850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -388,6 +548,13 @@
           "hash": "91986e08366f656332d0a559141a2c151061998ede6b27e11a3c6ad4b94f9536",
           "fee": 43584,
           "error": null,
+          "move": {
+            "from": "sacado",
+            "to": "contract",
+            "amount": 20000,
+            "label": "pays",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "PartiallyPaid",
@@ -419,7 +586,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 20000,
+              "total": 24850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -20000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 20000
           }
         },
         {
@@ -431,6 +612,7 @@
           "hash": null,
           "fee": null,
           "error": null,
+          "move": null,
           "state": {
             "id": 6,
             "status": "PartiallyPaid",
@@ -462,7 +644,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 20000,
+              "total": 24850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -20000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 20000
           }
         },
         {
@@ -474,6 +670,13 @@
           "hash": "e784bd89ab235aaa1720b8e620c068adda5753e76bac04d63721decdc80ea8f8",
           "fee": 9039,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": 10000,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "PartiallyPaid",
@@ -505,7 +708,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 10000,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -20000,
+              "inv1": -14250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 20000
           }
         },
         {
@@ -521,6 +738,13 @@
             "name": "ExceedsRemaining",
             "note": null
           },
+          "move": {
+            "from": "sacado",
+            "to": "contract",
+            "amount": 30001,
+            "label": "pays",
+            "blocked": true
+          },
           "state": {
             "id": 6,
             "status": "PartiallyPaid",
@@ -552,7 +776,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 10000,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -20000,
+              "inv1": -14250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 20000
           }
         },
         {
@@ -564,6 +802,13 @@
           "hash": "bef3b4ed3b105c5704caad7befaadb88607767ec4cbfddd24997dc9173b08047",
           "fee": 11134,
           "error": null,
+          "move": {
+            "from": "sacado",
+            "to": "contract",
+            "amount": 30000,
+            "label": "pays",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -595,7 +840,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 40000,
+              "total": 44850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -607,52 +866,12 @@
           "hash": "030f426e53765d5c0d93f1915ebb38dbdc2b16e526ec6c29145de30c5200fac9",
           "fee": null,
           "error": null,
-          "state": {
-            "id": 6,
-            "status": "Paid",
-            "face": 50000,
-            "price": 48500,
-            "sold": 50000,
-            "raised": 48500,
-            "collected": 50000,
-            "reserve": 4850,
-            "reserveUsed": 0,
-            "withdrawn": 43650,
-            "reserveReleased": false,
-            "holders": {
-              "inv1": {
-                "face": 25000,
-                "claimed": 10000,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv2": {
-                "face": 15000,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv3": {
-                "face": 10000,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": true
-              }
-            }
-          }
-        },
-        {
-          "n": 15,
-          "text": "inv3 tries to claim while frozen",
-          "signer": "inv3",
-          "result": "Rejected as expected: Error(Contract, #11) BalanceDeauthorizedError (asset contract: trustline frozen)",
-          "kind": "rejected",
-          "hash": null,
-          "fee": null,
-          "error": {
-            "code": 11,
-            "name": "BalanceDeauthorizedError",
-            "note": "asset contract: trustline frozen"
+          "move": {
+            "from": "issuer",
+            "to": "inv3",
+            "amount": null,
+            "label": "freezes",
+            "blocked": false
           },
           "state": {
             "id": 6,
@@ -685,7 +904,89 @@
                 "refunded": false,
                 "frozen": true
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 40000,
+              "total": 44850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
+          }
+        },
+        {
+          "n": 15,
+          "text": "inv3 tries to claim while frozen",
+          "signer": "inv3",
+          "result": "Rejected as expected: Error(Contract, #11) BalanceDeauthorizedError (asset contract: trustline frozen)",
+          "kind": "rejected",
+          "hash": null,
+          "fee": null,
+          "error": {
+            "code": 11,
+            "name": "BalanceDeauthorizedError",
+            "note": "asset contract: trustline frozen"
+          },
+          "move": {
+            "from": "contract",
+            "to": "inv3",
+            "amount": null,
+            "label": "claims",
+            "blocked": true
+          },
+          "state": {
+            "id": 6,
+            "status": "Paid",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 0,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": true
+              }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 40000,
+              "total": 44850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -697,6 +998,13 @@
           "hash": "963375e84ce3eff66654a1ca80d8e0c077f02f3361eefa57b39c2eb188a73a50",
           "fee": 9036,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv2",
+            "amount": 15000,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -728,7 +1036,21 @@
                 "refunded": false,
                 "frozen": true
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 25000,
+              "total": 29850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": 450,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -740,6 +1062,7 @@
           "hash": null,
           "fee": null,
           "error": null,
+          "move": null,
           "state": {
             "id": 6,
             "status": "Paid",
@@ -771,7 +1094,21 @@
                 "refunded": false,
                 "frozen": true
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 25000,
+              "total": 29850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": 450,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -783,6 +1120,13 @@
           "hash": "4bf3aef821b460281a33fc31cf036a916d6e7d3fb24443e15ddd579fc5f8a9ed",
           "fee": null,
           "error": null,
+          "move": {
+            "from": "issuer",
+            "to": "inv3",
+            "amount": null,
+            "label": "unfreezes",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -814,7 +1158,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 25000,
+              "total": 29850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": 450,
+              "inv3": -9700
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -826,6 +1184,13 @@
           "hash": "927781455711b42743e7c519e30fd6859626e7c51fa48d9ff1b9bda39f57e853",
           "fee": 9036,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv3",
+            "amount": 10000,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -857,7 +1222,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 15000,
+              "total": 19850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": -14250,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -869,6 +1248,13 @@
           "hash": "2b099abb9da5c20be84d95ceaac903b4d12aa047fc4d6974b0fdce4c0cd2d30c",
           "fee": 9036,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": 15000,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -900,7 +1286,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 4850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -50000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -912,6 +1312,13 @@
           "hash": "320120ecaf197b9ef71da7821dcbec420b65c75b7c678c9f5e07061a2541f059",
           "fee": 8816,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "pyme",
+            "amount": 4850,
+            "label": "reserve back",
+            "blocked": false
+          },
           "state": {
             "id": 6,
             "status": "Paid",
@@ -943,7 +1350,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 48500,
+              "sacado": -50000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 50000
           }
         },
         {
@@ -955,6 +1376,7 @@
           "hash": null,
           "fee": null,
           "error": null,
+          "move": null,
           "state": {
             "id": 6,
             "status": "Paid",
@@ -986,7 +1408,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 48500,
+              "sacado": -50000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 50000
           }
         }
       ],
@@ -1040,6 +1476,12 @@
           "hash": "5c3ff7854d0b55ce556cfd75dba3cfa4136e750e208ca3ff72ea8305cf8b76f8",
           "fee": 3621643,
           "error": null,
+          "move": {
+            "from": "pyme",
+            "to": "contract",
+            "label": "lists it",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Funding",
@@ -1071,7 +1513,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1083,6 +1539,13 @@
           "hash": "abe9589f99e3787466a46978422997fcd1240b152215c1b0c05af0adca2526d8",
           "fee": 1129874,
           "error": null,
+          "move": {
+            "from": "inv1",
+            "to": "contract",
+            "amount": 24250,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Funding",
@@ -1114,7 +1577,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 24250,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 24250
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1126,6 +1603,13 @@
           "hash": "ae62afb29b76cf4b3c1b7b7f310f0be8160bf7608496d229a9ef0d37d4a1cb04",
           "fee": 1129874,
           "error": null,
+          "move": {
+            "from": "inv2",
+            "to": "contract",
+            "amount": 14550,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Funding",
@@ -1157,7 +1641,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 38800,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 38800
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1169,6 +1667,13 @@
           "hash": "07aac6e6b7aa911b8dee84c0cbc3817f629ba0eb8a3694d87e2d745cc3e12f3f",
           "fee": 1129875,
           "error": null,
+          "move": {
+            "from": "inv3",
+            "to": "contract",
+            "amount": 9700,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Active",
@@ -1200,7 +1705,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 43650,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 48500
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1212,6 +1731,13 @@
           "hash": "521276e5b76aa590907e1f708922cb6f08d98e28195d078fa1b8da770564fc2d",
           "fee": 8915,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "pyme",
+            "amount": 43650,
+            "label": "withdraws",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Active",
@@ -1243,7 +1769,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 0,
+              "total": 4850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": 0,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1255,6 +1795,13 @@
           "hash": "ea950f75b064e1e79f60bb58ce3bc46ca4a70ee49b3d026bbbc74b0a52e4bfab",
           "fee": 43584,
           "error": null,
+          "move": {
+            "from": "sacado",
+            "to": "contract",
+            "amount": 10000,
+            "label": "pays",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "PartiallyPaid",
@@ -1286,7 +1833,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 10000,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -10000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1302,6 +1863,13 @@
             "name": "NotOverdue",
             "note": null
           },
+          "move": {
+            "from": "inv2",
+            "to": "contract",
+            "amount": null,
+            "label": "declares default",
+            "blocked": true
+          },
           "state": {
             "id": 7,
             "status": "PartiallyPaid",
@@ -1333,7 +1901,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 10000,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -10000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1345,6 +1927,13 @@
           "hash": "a15fd6226cfa8284873167c4593519f46bb52f92b9361a2302eb518850860d97",
           "fee": 5440,
           "error": null,
+          "move": {
+            "from": "inv2",
+            "to": "contract",
+            "amount": null,
+            "label": "declares default",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Defaulted",
@@ -1376,7 +1965,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 4850,
+              "forInvestors": 10000,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -10000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1388,6 +1991,13 @@
           "hash": "249d794e5f9b6592a3bd363d2d969204d6075c730377f8f9a9f068dfbbfeb855",
           "fee": 5636,
           "error": null,
+          "move": {
+            "from": "inv1",
+            "to": "contract",
+            "amount": null,
+            "label": "applies the reserve",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Defaulted",
@@ -1419,7 +2029,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 14850,
+              "total": 14850
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -10000,
+              "inv1": -24250,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1431,6 +2055,13 @@
           "hash": "4ab908dd787197d75b7f6350d2cbb8c6ae4885a34987a616dd039bb4b945d17b",
           "fee": 9039,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": 7425,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Defaulted",
@@ -1462,7 +2093,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 7425,
+              "total": 7425
+            },
+            "delta": {
+              "pyme": 43650,
+              "sacado": -10000,
+              "inv1": -16825,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1474,6 +2119,13 @@
           "hash": "7a32768b63f4ddb59469107e91097a11981aa5385be2cf58cc807c8eee6b36af",
           "fee": 10831,
           "error": null,
+          "move": {
+            "from": "pyme",
+            "to": "contract",
+            "amount": 35150,
+            "label": "buys it back",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Repurchased",
@@ -1505,7 +2157,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 42575,
+              "total": 42575
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": -16825,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1517,6 +2183,13 @@
           "hash": "58ba14fb5e62b17b079c3269776ef3753e41ca61f4a0ab35bfe15a33235c6e91",
           "fee": 9037,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": 17575,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Repurchased",
@@ -1548,7 +2221,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 25000,
+              "total": 25000
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": 750,
+              "inv2": -14550,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1560,6 +2247,13 @@
           "hash": "40824e015c0a11382f773770a380735c5db4b3231a63e41ba2f3ad204fa5ca9b",
           "fee": 9037,
           "error": null,
+          "move": {
+            "from": "contract",
+            "to": "inv2",
+            "amount": 15000,
+            "label": "claims",
+            "blocked": false
+          },
           "state": {
             "id": 7,
             "status": "Repurchased",
@@ -1591,7 +2285,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 10000,
+              "total": 10000
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": -9700
+            },
+            "paidByDebtor": 10000
           }
         },
         {
@@ -1603,52 +2311,12 @@
           "hash": "e0f227620e81cffe92d3301ef7fd80c78062f5c67766dc1213f49a55f9be51cb",
           "fee": 9037,
           "error": null,
-          "state": {
-            "id": 7,
-            "status": "Repurchased",
-            "face": 50000,
-            "price": 48500,
-            "sold": 50000,
-            "raised": 48500,
-            "collected": 50000,
-            "reserve": 4850,
-            "reserveUsed": 4850,
-            "withdrawn": 43650,
-            "reserveReleased": false,
-            "holders": {
-              "inv1": {
-                "face": 25000,
-                "claimed": 25000,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv2": {
-                "face": 15000,
-                "claimed": 15000,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv3": {
-                "face": 10000,
-                "claimed": 10000,
-                "refunded": false,
-                "frozen": false
-              }
-            }
-          }
-        },
-        {
-          "n": 15,
-          "text": "Seller tries to get the (used) reserve back",
-          "signer": "pyme",
-          "result": "Rejected as expected: Error(Contract, #14) NoReserve",
-          "kind": "rejected",
-          "hash": null,
-          "fee": null,
-          "error": {
-            "code": 14,
-            "name": "NoReserve",
-            "note": null
+          "move": {
+            "from": "contract",
+            "to": "inv3",
+            "amount": 10000,
+            "label": "claims",
+            "blocked": false
           },
           "state": {
             "id": 7,
@@ -1681,18 +2349,43 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 10000
           }
         },
         {
-          "n": 16,
-          "text": "Final status",
-          "signer": null,
-          "result": "status Repurchased; sold 50,000; collected 50,000; reserve 4,850 (used 4,850)",
-          "kind": "read",
+          "n": 15,
+          "text": "Seller tries to get the (used) reserve back",
+          "signer": "pyme",
+          "result": "Rejected as expected: Error(Contract, #14) NoReserve",
+          "kind": "rejected",
           "hash": null,
           "fee": null,
-          "error": null,
+          "error": {
+            "code": 14,
+            "name": "NoReserve",
+            "note": null
+          },
+          "move": {
+            "from": "contract",
+            "to": "pyme",
+            "amount": null,
+            "label": "reserve back",
+            "blocked": true
+          },
           "state": {
             "id": 7,
             "status": "Repurchased",
@@ -1724,7 +2417,79 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 10000
+          }
+        },
+        {
+          "n": 16,
+          "text": "Final status",
+          "signer": null,
+          "result": "status Repurchased; sold 50,000; collected 50,000; reserve 4,850 (used 4,850)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "move": null,
+          "state": {
+            "id": 7,
+            "status": "Repurchased",
+            "face": 50000,
+            "price": 48500,
+            "sold": 50000,
+            "raised": 48500,
+            "collected": 50000,
+            "reserve": 4850,
+            "reserveUsed": 4850,
+            "withdrawn": 43650,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 25000,
+                "claimed": 25000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 15000,
+                "claimed": 15000,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 10000,
+                "claimed": 10000,
+                "refunded": false,
+                "frozen": false
+              }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 8500,
+              "sacado": -10000,
+              "inv1": 750,
+              "inv2": 450,
+              "inv3": 300
+            },
+            "paidByDebtor": 10000
           }
         }
       ],
@@ -1778,6 +2543,12 @@
           "hash": "d46aa2a03681a644a423c8ec2fb004566ddb86844a302ddb214cb50de329f4ff",
           "fee": 3621643,
           "error": null,
+          "move": {
+            "from": "pyme",
+            "to": "contract",
+            "label": "lists it",
+            "blocked": false
+          },
           "state": {
             "id": 8,
             "status": "Funding",
@@ -1809,7 +2580,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1821,6 +2606,13 @@
           "hash": "1e1a01c3fa8bb21403ca95c1e47de3df919bef0a12482dfb899db9413c8a774e",
           "fee": 1130794,
           "error": null,
+          "move": {
+            "from": "inv1",
+            "to": "contract",
+            "amount": 19400,
+            "label": "buys",
+            "blocked": false
+          },
           "state": {
             "id": 8,
             "status": "Funding",
@@ -1852,7 +2644,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 19400,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 19400
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -19400,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1868,6 +2674,13 @@
             "name": "FundingStillOpen",
             "note": null
           },
+          "move": {
+            "from": "inv2",
+            "to": "contract",
+            "amount": null,
+            "label": "asks for a refund",
+            "blocked": true
+          },
           "state": {
             "id": 8,
             "status": "Funding",
@@ -1899,7 +2712,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 19400,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 19400
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -19400,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1915,6 +2742,13 @@
             "name": "FundingClosed",
             "note": null
           },
+          "move": {
+            "from": "inv3",
+            "to": "contract",
+            "amount": null,
+            "label": "buys",
+            "blocked": true
+          },
           "state": {
             "id": 8,
             "status": "Funding",
@@ -1946,7 +2780,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 19400,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 19400
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -19400,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -1962,6 +2810,13 @@
             "name": "WrongStatus",
             "note": null
           },
+          "move": {
+            "from": "contract",
+            "to": "pyme",
+            "amount": null,
+            "label": "withdraws",
+            "blocked": true
+          },
           "state": {
             "id": 8,
             "status": "Funding",
@@ -1993,7 +2848,21 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 19400,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 19400
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": -19400,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
@@ -2005,52 +2874,12 @@
           "hash": "d89f58bcd9145a81f87ee71210045c1c6af8f4b72111964eab9b4db39b16192b",
           "fee": 43232,
           "error": null,
-          "state": {
-            "id": 8,
-            "status": "FundingFailed",
-            "face": 50000,
-            "price": 48500,
-            "sold": 20000,
-            "raised": 19400,
-            "collected": 0,
-            "reserve": 0,
-            "reserveUsed": 0,
-            "withdrawn": 0,
-            "reserveReleased": false,
-            "holders": {
-              "inv1": {
-                "face": 20000,
-                "claimed": 0,
-                "refunded": true,
-                "frozen": false
-              },
-              "inv2": {
-                "face": 0,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              },
-              "inv3": {
-                "face": 0,
-                "claimed": 0,
-                "refunded": false,
-                "frozen": false
-              }
-            }
-          }
-        },
-        {
-          "n": 7,
-          "text": "Second refund for the same investor",
-          "signer": "deployer",
-          "result": "Rejected as expected: Error(Contract, #9) NothingToClaim",
-          "kind": "rejected",
-          "hash": null,
-          "fee": null,
-          "error": {
-            "code": 9,
-            "name": "NothingToClaim",
-            "note": null
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": 19400,
+            "label": "refund",
+            "blocked": false
           },
           "state": {
             "id": 8,
@@ -2083,18 +2912,43 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         },
         {
-          "n": 8,
-          "text": "Final status",
-          "signer": null,
-          "result": "status FundingFailed; sold 20,000; collected 0; reserve 0 (used 0)",
-          "kind": "read",
+          "n": 7,
+          "text": "Second refund for the same investor",
+          "signer": "deployer",
+          "result": "Rejected as expected: Error(Contract, #9) NothingToClaim",
+          "kind": "rejected",
           "hash": null,
           "fee": null,
-          "error": null,
+          "error": {
+            "code": 9,
+            "name": "NothingToClaim",
+            "note": null
+          },
+          "move": {
+            "from": "contract",
+            "to": "inv1",
+            "amount": null,
+            "label": "refund again",
+            "blocked": true
+          },
           "state": {
             "id": 8,
             "status": "FundingFailed",
@@ -2126,7 +2980,79 @@
                 "refunded": false,
                 "frozen": false
               }
-            }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
+          }
+        },
+        {
+          "n": 8,
+          "text": "Final status",
+          "signer": null,
+          "result": "status FundingFailed; sold 20,000; collected 0; reserve 0 (used 0)",
+          "kind": "read",
+          "hash": null,
+          "fee": null,
+          "error": null,
+          "move": null,
+          "state": {
+            "id": 8,
+            "status": "FundingFailed",
+            "face": 50000,
+            "price": 48500,
+            "sold": 20000,
+            "raised": 19400,
+            "collected": 0,
+            "reserve": 0,
+            "reserveUsed": 0,
+            "withdrawn": 0,
+            "reserveReleased": false,
+            "holders": {
+              "inv1": {
+                "face": 20000,
+                "claimed": 0,
+                "refunded": true,
+                "frozen": false
+              },
+              "inv2": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              },
+              "inv3": {
+                "face": 0,
+                "claimed": 0,
+                "refunded": false,
+                "frozen": false
+              }
+            },
+            "pockets": {
+              "sale": 0,
+              "reserve": 0,
+              "forInvestors": 0,
+              "total": 0
+            },
+            "delta": {
+              "pyme": 0,
+              "sacado": 0,
+              "inv1": 0,
+              "inv2": 0,
+              "inv3": 0
+            },
+            "paidByDebtor": 0
           }
         }
       ],
