@@ -122,7 +122,7 @@ Listings #1–#4 are an earlier run of the same scripts, which is why balances d
 | D3 Testnet contract IDs and deployment artifacts | [`caatinga.artifacts.json`](caatinga.artifacts.json) and the table above |
 | D4 Transaction cost analysis | [`docs/costs.md`](docs/costs.md) |
 | D5 Compliance and risk assumptions | [`docs/compliance-and-risk.md`](docs/compliance-and-risk.md) |
-| D6 Demo video (≤ 3 min) | [frailejon.rodion.com.co/demo.mp4](https://frailejon.rodion.com.co/demo.mp4) (1:26, English narration and subtitles) |
+| D6 Demo video (≤ 3 min) | [youtu.be/i8xqJOqOrP0](https://youtu.be/i8xqJOqOrP0) (1:26, English narration and subtitles); same file at [frailejon.rodion.com.co/demo.mp4](https://frailejon.rodion.com.co/demo.mp4) |
 | D7 Caatinga friction log | [`docs/friction-log.md`](docs/friction-log.md): 20 entries, with raw evidence and links to upstream issues |
 
 ## Web page
