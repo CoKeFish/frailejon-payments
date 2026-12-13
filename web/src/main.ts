@@ -166,7 +166,7 @@ function page() {
       <div class="wrap hero-in">
         <div class="hero-copy">
           <h1>Collect once. Pay every investor their share.</h1>
-          <p class="lede">A <b>duplicata</b>, Brazil's trade receivable, is now often sold in fractions to several investors through a FIDC or a platform. The hard part comes after the sale: collecting from the <b>sacado</b> (the debtor), splitting every payment, and enforcing recourse against the <b>cedente</b> (the seller).</p>
+          <p class="lede">A <b>duplicata</b>, Brazil's trade receivable, is now often funded by several investors at once, through a FIDC or an investment platform. The hard part comes after the sale: collecting from the <b>sacado</b> (the debtor), splitting every payment, and enforcing recourse against the <b>cedente</b> (the seller).</p>
           <p class="lede">This Soroban contract does that servicing. It settles in a BRL test asset through its SAC, splits every payment pro rata with pull-based claims, and locks 10% of the sale as a recourse reserve that anyone can apply after a default, without the cedente's signature. Deployed and operated with Caatinga.</p>
           <div class="actions">
             <a class="btn primary" href="#replay">Watch the money move</a>
