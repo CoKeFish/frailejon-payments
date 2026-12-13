@@ -5,7 +5,7 @@ Push-Location $root
 function Invoke-Step($cmd) { & $cmd; if ($LASTEXITCODE -ne 0) { throw "failed: $cmd" } }
 try {
   Invoke-Step { cmd /c "npm run -s web:build 2>&1" }
-  Invoke-Step { ssh vps2 "mkdir -p /opt/frailejon/site && rm -rf /opt/frailejon/site/*" }
+  Invoke-Step { ssh vps2 "mkdir -p /opt/frailejon/site && rm -rf /opt/frailejon/site/assets /opt/frailejon/site/index.html" }
   Invoke-Step { scp deploy/compose.yaml deploy/nginx.conf vps2:/opt/frailejon/ }
   Invoke-Step { scp -r web/dist/index.html web/dist/assets vps2:/opt/frailejon/site/ }
   # scp from Windows keeps restrictive modes on folders; nginx must be able to read them.
