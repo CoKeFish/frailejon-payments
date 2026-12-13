@@ -20,8 +20,9 @@ October 2026). Duplicatas move about R$ 10 trillion a year in Brazil (industry e
 becomes mandatory in stages, from June 2027 for large companies to June 2028 for small ones
 ([MoneyTimes, 2026-07-13](https://www.moneytimes.com.br/as-vesperas-da-estreia-duplicata-escritural-ainda-engatinha-entre-empresas-fets/)).
 
-The hard part is not buying the receivable but **servicing it once it is split among several holders**, through a
-receivables fund (FIDC) or a crowdfunding platform. That servicing covers:
+The hard part is not buying the receivable but **servicing it once several investors have funded it**, through a
+receivables fund (FIDC, where they hold shares of the fund that owns it) or an investment platform (where they buy
+fractions of it). That servicing covers:
 
 - collecting from the debtor (*sacado*);
 - splitting each payment, including partial ones, pro rata;
