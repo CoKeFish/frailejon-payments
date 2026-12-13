@@ -13,6 +13,7 @@ type State = Step["state"];
 
 const REPO = "https://github.com/CoKeFish/frailejon-payments";
 const EXPLORER = "https://stellar.expert/explorer/testnet";
+const ISSUES = "https://github.com/Dione-b/caatinga/issues";
 const WALLETS = ["pyme", "sacado", "inv1", "inv2", "inv3"] as const;
 const INVESTORS = ["inv1", "inv2", "inv3"] as const;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -27,8 +28,9 @@ const xlm = (stroops: number) => `${(stroops / 1e7).toLocaleString("en-US", { ma
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
 const PARTY: Record<string, string> = {
-  pyme: "Seller",
-  sacado: "Debtor",
+  // The market's own words; the page glosses them once in the hero and on the stage.
+  pyme: "Cedente",
+  sacado: "Sacado",
   inv1: "Investor 1",
   inv2: "Investor 2",
   inv3: "Investor 3",
@@ -67,6 +69,11 @@ const human = (t: string) =>
     .replace(/ ?\(Stellar CLI\)/, "")
     .replace(/\binv(\d)'s\b/g, "Investor $1's")
     .replace(/\binv(\d)\b/g, "Investor $1")
+    .replace(/\bA seller\b/g, "A cedente")
+    .replace(/\bSeller\b/g, "Cedente")
+    .replace(/\bseller\b/g, "cedente")
+    .replace(/\bDebtor\b/g, "Sacado")
+    .replace(/\bdebtor\b/g, "sacado")
     .trim();
 
 function outcome(s: Step): string {
@@ -146,6 +153,7 @@ function page() {
       <nav aria-label="Sections">
         <a href="#replay">Watch the money</a>
         <a href="#ledger">Live contract</a>
+        <a href="#caatinga">Caatinga</a>
         <a href="#verify">Check it yourself</a>
         <a href="${REPO}">Source code</a>
       </nav>
@@ -158,8 +166,8 @@ function page() {
       <div class="wrap hero-in">
         <div class="hero-copy">
           <h1>Collect once. Pay every investor their share.</h1>
-          <p class="lede">In Brazil, a company that sells on credit issues a <b>duplicata</b> (“my buyer owes me R$ 50,000 in 60 days”) and sells it at a discount to get cash today. More and more, one duplicata is sold to many investors at once.</p>
-          <p class="lede">This Soroban contract does the part that is still manual. It collects from the buyer, splits every payment pro rata, and keeps 10% of the sale as a reserve the seller cannot touch and anyone can apply if the buyer never pays.</p>
+          <p class="lede">A <b>duplicata</b>, Brazil's trade receivable, is now often sold in fractions to several investors through a FIDC or a platform. The hard part comes after the sale: collecting from the <b>sacado</b> (the debtor), splitting every payment, and enforcing recourse against the <b>cedente</b> (the seller).</p>
+          <p class="lede">This Soroban contract does that servicing. It settles in a BRL test asset through its SAC, splits every payment pro rata with pull-based claims, and locks 10% of the sale as a recourse reserve that anyone can apply after a default, without the cedente's signature. Deployed and operated with Caatinga.</p>
           <div class="actions">
             <a class="btn primary" href="#replay">Watch the money move</a>
             <a class="btn" href="#ledger">See the live contract</a>
@@ -174,7 +182,7 @@ function page() {
       <div class="wrap">
         <div class="section-head">
           <h2 id="replay-title">Follow the money, step by step</h2>
-          <p>Three runs recorded on testnet. Press play, or step through. Every transfer you see is a real transaction you can open on stellar.expert; refused steps were checked by the contract and never submitted.</p>
+          <p>Three runs recorded on testnet with <code>npm run e2e</code>. Press play, or step through. Every transfer is a real transaction you can open on stellar.expert, and each step shows the <code>ctg</code> call behind it. Refused steps failed in simulation and were never submitted.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="Scenario">
           ${data.runs
@@ -197,6 +205,37 @@ function page() {
           <p>Read in your browser with <code>@caatinga/client</code> and the TypeScript bindings Caatinga generated. No wallet; nothing is signed.</p>
         </div>
         <div id="ledger-body" aria-live="polite"><p>Reading testnet…</p></div>
+      </div>
+    </section>
+
+    <section class="caatinga" id="caatinga" aria-labelledby="caatinga-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="caatinga-title">What Caatinga did here, and what we sent back</h2>
+          <p>Deployed and operated with <code>@caatinga/cli</code> 3.14.1 on testnet. The <a href="${REPO}#bounty-requirements--where-they-are-met">README maps every bounty rule</a> to a file, a command or a transaction.</p>
+        </div>
+        <div class="two">
+          <div>
+            <h3>What we used</h3>
+            <ul class="facts">
+              <li><code>caatinga.artifacts.json</code> is the only source of contract IDs. The scripts, this page and the README all read it; no ID is copied by hand.</li>
+              <li><code>deployArgs</code> passes the asset's SAC to the constructor.</li>
+              <li><code>ctg deploy --upgrade</code> shipped v2 as a new instance. v1 stays in <code>history[]</code> with its WASM hash; the contract has no admin key.</li>
+              <li><code>ctg smoke</code>, <code>ctg status --strict</code> and <code>ctg inspect</code> check the deploy after every change.</li>
+              <li><code>ctg invoke</code> and <code>ctg read</code> make every contract call in the e2e runs, signed by Stellar CLI identities kept outside the repo.</li>
+              <li><code>ctg generate</code> and <code>@caatinga/client</code> let this page and <code>npm run verify</code> read the contract with no wallet.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What we sent back</h3>
+            <ul class="facts">
+              <li>A <a href="${REPO}/blob/main/docs/friction-log.md">friction log with 20 entries</a>: what we ran, what happened, what we expected and how we got around it, with raw output where we saved it.</li>
+              <li>Four new issues: <a href="${ISSUES}/385">#385</a> <code>ctg invoke</code> prints no transaction hash, <a href="${ISSUES}/386">#386</a> no way to declare an external contract such as an asset's SAC, <a href="${ISSUES}/387">#387</a> no way to retire a contract, <a href="${ISSUES}/388">#388</a> <code>--source</code> is not the only signer.</li>
+              <li>Two open issues confirmed with our own evidence: <a href="${ISSUES}/356">#356</a> amounts and hashes resolved as identity aliases, <a href="${ISSUES}/358">#358</a> <code>ctg estimate deploy</code> leaves out the WASM upload.</li>
+              <li>Where we had to leave Caatinga: balance reads, minting and the trustline freeze on the asset's SAC go through the Stellar CLI, because of #386.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -225,7 +264,8 @@ npm run status   # ctg status --strict</code></pre>
             <h3>What it costs on Stellar</h3>
             <ul class="costs">
               <li><strong>0.71 XLM</strong> in network fees to service one duplicata end to end, for all five parties.</li>
-              <li><strong>3.70 XLM</strong> to deploy the contract, 99.8% of it the one-time code upload.</li>
+              <li><strong>3.70 XLM</strong> to deploy the contract, 99.8% of it the one-time WASM upload.</li>
+              <li><strong>0.007 XLM</strong> is what <code>ctg estimate deploy</code> reports (68,711 stroops): it covers the instantiate transaction only.</li>
             </ul>
             <p>Measured on testnet. See <a href="${REPO}/blob/main/docs/costs.md">the cost analysis</a>.</p>
           </div>
@@ -273,8 +313,8 @@ function panelHtml(run: Run) {
     <div class="stage" id="stage">
       <svg class="wires" aria-hidden="true"></svg>
       <div class="col col-left">
-        ${walletNode("pyme", "The company that sold its duplicata")}
-        ${walletNode("sacado", "The buyer that owes the 50,000")}
+        ${walletNode("pyme", "Seller: the company that sold its duplicata")}
+        ${walletNode("sacado", "Debtor: the buyer that owes the 50,000")}
       </div>
       <div class="vault" data-node="contract">
         <div class="vault-top">
@@ -293,13 +333,13 @@ function panelHtml(run: Run) {
           <div class="meter"><span class="meter-a"></span><span class="meter-b"></span></div>
         </div>
         <dl class="pockets">
-          <div class="pocket" data-pocket="sale"><dt>Investors' payment, held for the seller</dt><dd data-v="0">0</dd></div>
-          <div class="pocket" data-pocket="reserve"><dt>Reserve the seller cannot touch</dt><dd data-v="0">0</dd></div>
+          <div class="pocket" data-pocket="sale"><dt>Investors' payment, held for the cedente</dt><dd data-v="0">0</dd></div>
+          <div class="pocket" data-pocket="reserve"><dt>Reserve the cedente cannot touch</dt><dd data-v="0">0</dd></div>
           <div class="pocket" data-pocket="forInvestors"><dt>Collected, waiting to be claimed</dt><dd data-v="0">0</dd></div>
         </dl>
       </div>
       <div class="col col-right">
-        <div class="issuer" data-node="issuer">Asset issuer <span>can freeze an account</span></div>
+        <div class="issuer" data-node="issuer">Asset issuer <span>can freeze a trustline</span></div>
         ${INVESTORS.map((k) => walletNode(k, "")).join("")}
       </div>
     </div>
@@ -328,7 +368,7 @@ function panelHtml(run: Run) {
               (s, i) => `<tr data-i="${i}" class="k-${s.kind}">
                 <th scope="row"><button type="button" class="row-go" data-i="${i}" aria-label="Show step ${s.n}">${s.n}</button></th>
                 <td>${actor(s.signer)}</td>
-                <td><b>${esc(human(s.text))}</b><br /><span class="${s.kind === "rejected" ? "refused" : ""}">${esc(outcome(s))}</span></td>
+                <td><b>${esc(human(s.text))}</b><br /><span class="${s.kind === "rejected" ? "refused" : ""}">${esc(outcome(s))}</span><br /><code>${esc(s.via ?? "")}</code></td>
                 <td>${s.hash ? `<a href="${EXPLORER}/tx/${s.hash}">${s.hash.slice(0, 10)}…</a>` : s.kind === "rejected" ? "Not submitted" : "Read only"}</td>
                 <td class="r">${s.fee ? xlm(s.fee) : ""}</td>
               </tr>`,
@@ -498,11 +538,11 @@ async function showStep(i: number, animate = true) {
     <p class="cap-text">${esc(human(s.text))}</p>
     <p class="cap-out">${esc(outcome(s))}</p>
     <p class="cap-tx">${
-      s.hash
-        ? `<a href="${EXPLORER}/tx/${s.hash}">Open this transaction on stellar.expert</a>${s.fee ? `<span>Network fee ${xlm(s.fee)}</span>` : ""}`
-        : s.kind === "rejected"
-          ? "The contract refused it in simulation, so nothing was submitted."
-          : "A read of the contract state. Nothing was signed."
+      s.kind === "rejected"
+        ? `<span><code>${esc(s.via ?? "")}</code> failed in simulation with <code>Error(Contract, #${s.error?.code}) ${esc(s.error?.name ?? "")}</code>. Nothing was submitted.</span>`
+        : s.hash
+          ? `<span>${s.external ? "Sent with the Stellar CLI, outside Caatinga:" : "Sent with"} <code>${esc(s.via ?? "")}</code></span><a href="${EXPLORER}/tx/${s.hash}">Open the transaction on stellar.expert</a>${s.fee ? `<span>Fee ${xlm(s.fee)}</span>` : ""}`
+          : `<span><code>${esc(s.via ?? "")}</code>: a simulated read, nothing signed.</span>`
     }</p>
     ${last ? `<p class="cap-end">${esc(human(run.expected.replace(/inv1\/inv2\/inv3/g, "Investors 1, 2 and 3")))}</p>` : ""}`;
   document.querySelectorAll<HTMLElement>(".dot").forEach((d, j) => {

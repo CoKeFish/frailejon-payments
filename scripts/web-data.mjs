@@ -22,8 +22,8 @@ for (const line of read("docs/evidence/setup-accounts.txt").split("\n")) {
 }
 
 const RUNS = [
-  { key: "paid", file: "e2e-paid.md", title: "The debtor pays" },
-  { key: "default", file: "e2e-default.md", title: "The debtor defaults" },
+  { key: "paid", file: "e2e-paid.md", title: "The sacado pays" },
+  { key: "default", file: "e2e-default.md", title: "The sacado defaults" },
   { key: "failed", file: "e2e-failed.md", title: "Funding falls short" },
 ];
 
@@ -153,6 +153,23 @@ function parseRun({ key, file, title }) {
       }
     }
     s.move = move;
+
+    // The contract method behind the step (as called in scripts/e2e.mjs) and the tool that sent it.
+    const method = /^List/.test(t) ? "create"
+      : /can claim now|waits in the contract/.test(t) ? "claimable"
+      : /\bbuys?\b|\binvest\b/.test(t) ? "invest"
+      : /withdraw/.test(t) ? "withdraw_funding"
+      : /^Debtor/.test(t) ? "pay"
+      : /reserve back/.test(t) ? "release_reserve"
+      : /applies the reserve/.test(t) ? "apply_reserve"
+      : /repurchases/.test(t) ? "repurchase"
+      : /refund/i.test(t) ? "refund_investment"
+      : /mark/.test(t) ? "mark_default"
+      : /claim/.test(t) ? "claim"
+      : /status/i.test(t) ? "get"
+      : null;
+    s.via = /freezes/.test(t) ? "stellar tx new set-trustline-flags" : method ? `ctg ${s.kind === "read" ? "read" : "invoke"} duplicata.${method}` : null;
+    s.external = /freezes/.test(t);
 
     const claimed = Object.values(state.holders).reduce((a, h) => a + h.claimed, 0);
     const reserveHeld = state.reserveReleased ? 0 : state.reserve - state.reserveUsed;

@@ -32,6 +32,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.88em; }
+code { background: rgb(0 0 0 / 0.09); padding: 0.05em 0.3em; }
+pre code { background: none; padding: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .small { font-size: 0.88rem; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
@@ -78,8 +80,8 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 6.2
 .art .hatch { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
 
 /* ---------- sections ---------- */
-.replay, .ledger { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: var(--line); }
-.replay { background: var(--white); }
+.replay, .ledger, .caatinga { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: var(--line); }
+.replay, .caatinga { background: var(--white); }
 .section-head { max-width: 70ch; margin-bottom: 1.6rem; }
 h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.8vw, 3.1rem); line-height: 1.08; margin: 0 0 0.7rem; text-wrap: balance; filter: url(#ink); }
 .section-head p { margin: 0; font-size: 1.05rem; }
@@ -195,9 +197,17 @@ tbody tr:last-child > * { border-bottom: 0; }
 .error { border: var(--line); background: #ffe1dc; padding: 1rem 1.2rem; }
 .error p { margin: 0 0 0.8rem; }
 
+/* ---------- caatinga ---------- */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.two h3 { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 0 0 0.4rem; }
+.facts { list-style: none; margin: 0; padding: 0; border-top: var(--line); }
+.facts li { padding: 0.7rem 0; border-bottom: 2px solid var(--ink); }
+
 /* ---------- verify ---------- */
 .verify { background: var(--ink); color: var(--white); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .verify h2, .verify h3 { color: var(--paper); }
+.verify code { background: rgb(255 255 255 / 0.16); }
+.verify pre code { background: none; }
 .verify :focus-visible { outline-color: var(--paper); }
 .verify a:hover { background: var(--paper); color: var(--ink); }
 .ids { margin: 0 0 2.2rem; border-top: 2px solid var(--white); }
@@ -231,7 +241,7 @@ pre { margin: 0; padding: 1rem 1.1rem; background: #000; color: var(--white); bo
   .col-left { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
   .col-right { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
   .issuer { grid-column: 1 / -1; }
-  .deck, .verify-grid { grid-template-columns: minmax(0, 1fr); }
+  .deck, .verify-grid, .two { grid-template-columns: minmax(0, 1fr); }
   .top nav { display: none; }
   .net { margin-left: auto; }
 }
