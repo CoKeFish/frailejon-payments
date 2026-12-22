@@ -5,7 +5,7 @@ investors who funded it, and holds a locked reserve that partly covers them when
 deployed and operated with [Caatinga](https://github.com/Dione-b/caatinga), and every flow below has run on Stellar
 testnet.
 
-**Live page: [frailejon.rodion.com.co](https://frailejon.rodion.com.co)**: replay of the testnet runs and live reads of the contract.
+**Live page: [frailejon-payments.vercel.app](https://frailejon-payments.vercel.app)**: replay of the testnet runs and live reads of the contract.
 
 Submission of team **Frailejón** to the Caatinga Bounties *Payments & Real-World Assets* bounty (lane: payments and
 real assets, Brazil).
@@ -122,13 +122,13 @@ Listings #1–#4 are an earlier run of the same scripts, which is why balances d
 | D3 Testnet contract IDs and deployment artifacts | [`caatinga.artifacts.json`](caatinga.artifacts.json) and the table above |
 | D4 Transaction cost analysis | [`docs/costs.md`](docs/costs.md) |
 | D5 Compliance and risk assumptions | [`docs/compliance-and-risk.md`](docs/compliance-and-risk.md) |
-| D6 Demo video (≤ 3 min) | [youtu.be/iQRlUwdm9X8](https://youtu.be/iQRlUwdm9X8) (1:42, English narration and subtitles; it opens a real transaction and the contract on stellar.expert); same file at [frailejon.rodion.com.co/demo.mp4](https://frailejon.rodion.com.co/demo.mp4) |
+| D6 Demo video (≤ 3 min) | [youtu.be/iQRlUwdm9X8](https://youtu.be/iQRlUwdm9X8) (1:42, English narration and subtitles; it opens a real transaction and the contract on stellar.expert); same file at [frailejon-payments.vercel.app/demo.mp4](https://frailejon-payments.vercel.app/demo.mp4) |
 | D7 Caatinga friction log | [`docs/friction-log.md`](docs/friction-log.md): 20 entries, with raw evidence and links to upstream issues |
 
 ## Web page
 
-Hosted at [frailejon.rodion.com.co](https://frailejon.rodion.com.co) (static nginx behind Traefik on our VPS; config
-in [`deploy/`](deploy/)). `npm run web` opens the same page locally (Vite, in [`web/`](web/)) that explains the problem, replays the three recorded runs step by
+Hosted at [frailejon-payments.vercel.app](https://frailejon-payments.vercel.app) on Vercel,
+published on every change by [`publish-site.yml`](.github/workflows/publish-site.yml). `npm run web` opens the same page locally (Vite, in [`web/`](web/)) that explains the problem, replays the three recorded runs step by
 step, with the duplicata's state and the link to every transaction, and reads every listing live from testnet with
 `@caatinga/client` and the generated bindings. It needs no wallet and signs nothing. `npm run web:build` writes a
 static copy to `web/dist`. The replay data comes from `docs/evidence/e2e-*.md` via
